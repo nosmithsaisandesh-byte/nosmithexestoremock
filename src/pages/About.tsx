@@ -1,0 +1,262 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  ArrowUpRight,
+  Briefcase,
+  Calendar,
+  Code2,
+  Cpu,
+  Film,
+  Globe,
+  Mail,
+  MapPin,
+  Share2,
+  Shield,
+  Terminal,
+  Video,
+} from 'lucide-react';
+import { CreatorScrollSection } from '../components/CreatorScrollSection';
+import { GlitchDisplayText } from '../components/GlitchDisplayText';
+
+const CREATOR_LINKS = [
+  {
+    label: 'NOSMITH.EXE PORTFOLIO',
+    sub: 'nosmith-exe.vercel.app',
+    href: 'https://nosmith-exe.vercel.app/',
+    icon: Globe,
+  },
+  {
+    label: 'LOC-IN / GEOSCOUT APP',
+    sub: 'loc-in-nosmith.vercel.app',
+    href: 'https://loc-in-nosmith.vercel.app',
+    icon: Code2,
+  },
+  {
+    label: 'GEOSCOUT REPOSITORY',
+    sub: 'github.com/nosmithsaisandesh-byte/geoscout',
+    href: 'https://github.com/nosmithsaisandesh-byte/geoscout',
+    icon: Terminal,
+  },
+  {
+    label: 'GITHUB PROFILE',
+    sub: 'github.com/nosmithsaisandesh-byte',
+    href: 'https://github.com/nosmithsaisandesh-byte',
+    icon: Terminal,
+  },
+  {
+    label: 'YOUTUBE // @Nosmithexe',
+    sub: 'Motion & Visual Edits Archive',
+    href: 'https://www.youtube.com/@Nosmithexe',
+    icon: Video,
+  },
+  {
+    label: 'INSTAGRAM // @nosmith.exe',
+    sub: 'Visuals, Edits & Streetwear',
+    href: 'https://www.instagram.com/nosmith.exe/',
+    icon: Share2,
+  },
+  {
+    label: 'LINKEDIN',
+    sub: 'in/nosmith-sai-sandesh',
+    href: 'https://www.linkedin.com/in/nosmith-sai-sandesh-1930412b2/',
+    icon: Briefcase,
+  },
+];
+
+export const About: React.FC = () => {
+  return (
+    <div className="min-h-screen bg-[#080808] pt-16 pb-20 text-[#F3F1EC]">
+      {/* Scroll-Scrubbed Nocturnal Creator Cinema */}
+      <CreatorScrollSection mode="creator" />
+
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-16 space-y-20">
+        {/* Creator Profile & Philosophy */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-[#1d1d24] pb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-6 space-y-6"
+          >
+            <p className="font-mono text-[10px] tracking-[0.28em] text-[#E63242]">
+              ABOUT THE CREATOR // NOSMITH SAI SANDESH
+            </p>
+            <GlitchDisplayText
+              text="NOT MADE TO FIT IN."
+              as="h1"
+              delayIndex={0}
+              className="font-syne text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95]"
+            />
+            <p className="font-serif-editorial text-xl text-[#D6C9A7]">
+              Developer · Video Editor · Cybersecurity Aspirant — Hyderabad, India
+            </p>
+            <div className="space-y-4 font-sans-body text-base leading-relaxed text-[#C0C0C5]">
+              <p>
+                &ldquo;I&apos;m Nosmith, a developer and cybersecurity aspirant. I build web tools,
+                customize Linux environments, and study how systems are secured.&rdquo;
+              </p>
+              <p>
+                NOSMITH.EXE bridges production web engineering, custom Arch/CachyOS + Hyprland
+                environments, security research, and VELØX motion design with oversized Y2K
+                streetwear silhouettes and Vital Instrument hardware.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href="https://nosmith-exe.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 bg-[#E63242] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.2em] text-[#F3F1EC] hover:bg-[#c82332] transition-colors"
+              >
+                VISIT PORTFOLIO <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <Link
+                to="/shop"
+                className="border border-[#2d2d37] bg-[#111114] px-6 py-3.5 font-mono text-xs tracking-[0.2em] text-[#F3F1EC] hover:border-[#E63242]"
+              >
+                EXPLORE DROP_001
+              </Link>
+              <Link
+                to="/booking"
+                className="inline-flex items-center gap-2 border border-[#2d2d37] bg-[#111114] px-6 py-3.5 font-mono text-xs tracking-[0.2em] text-[#D6C9A7] hover:border-[#E63242]"
+              >
+                <Calendar className="h-4 w-4 text-[#E63242]" />
+                BOOK SESSION
+              </Link>
+            </div>
+          </motion.div>
+
+          <div className="lg:col-span-6 overflow-hidden border border-[#23232b]">
+            <img
+              src="/assets/campaign/lookbook-duo-front.jpg"
+              alt="NOSMITH.EXE Industrial Corridor Editorial"
+              className="w-full object-cover"
+            />
+          </div>
+        </section>
+
+        {/* Extracted Systems, Security & Creative Engineering */}
+        <section className="space-y-8 border-b border-[#1d1d24] pb-16">
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.28em] text-[#E63242]">
+              WORKSTATION_v2.0 // EXTRACTED FROM NOSMITH-EXE.VERCEL.APP
+            </p>
+            <GlitchDisplayText
+              text="SYSTEMS, SECURITY & MOTION"
+              as="h2"
+              delayIndex={1}
+              className="mt-2 font-syne text-3xl sm:text-4xl uppercase"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="border border-[#212129] bg-[#111114] p-6 space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#E63242]">
+                <Cpu className="h-4 w-4" />
+                <span>CACHYOS // HYPRLAND</span>
+              </div>
+              <h3 className="font-garment text-xl uppercase">OPERATING ENVIRONMENT</h3>
+              <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
+                Arch-based CachyOS with Hyprland Wayland compositor &amp; Caelestia Shell—Zen-kernel
+                BORE scheduler tuning, rule-gated workspace pinning, and low-luminance terminal
+                readability.
+              </p>
+            </div>
+
+            <div className="border border-[#212129] bg-[#111114] p-6 space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#D6C9A7]">
+                <Shield className="h-4 w-4" />
+                <span>SECURITY &amp; WEB TOOLS</span>
+              </div>
+              <h3 className="font-garment text-xl uppercase">HARDENING &amp; GEOSCOUT</h3>
+              <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
+                Linux systems hardening (DAC/MAC, systemd process sandboxing, auditd pipelines) and
+                full-stack React + TypeScript web platforms including Loc-in / GeoScout.
+              </p>
+            </div>
+
+            <div className="border border-[#212129] bg-[#111114] p-6 space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#C0C0C5]">
+                <Film className="h-4 w-4 text-[#E63242]" />
+                <span>VELØX COLLECTIVE</span>
+              </div>
+              <h3 className="font-garment text-xl uppercase">MOTION &amp; EDITORIAL</h3>
+              <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
+                Active editor within VELØX producing audio-reactive video edits, kinetic
+                typography, and publication design packages archived on YouTube (@Nosmithexe).
+              </p>
+            </div>
+          </div>
+
+          {/* All Extracted Links from nosmith-exe.vercel.app */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+            {CREATOR_LINKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between border border-[#24242d] bg-[#111114] p-4 hover:border-[#E63242] transition-colors"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Icon className="h-4 w-4 text-[#E63242] shrink-0" />
+                    <div className="min-w-0">
+                      <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#F3F1EC] truncate group-hover:text-[#E63242]">
+                        {item.label}
+                      </p>
+                      <p className="font-mono text-[9px] text-[#77777D] truncate">{item.sub}</p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#77777D] group-hover:text-[#E63242] shrink-0" />
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Contact / Privacy / Terms */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div id="contact" className="border border-[#1f1f27] bg-[#111114] p-6 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#E63242]">
+              <MapPin className="h-4 w-4" />
+              <span>CONTACT // STUDIO</span>
+            </div>
+            <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
+              Hyderabad &amp; Mumbai Studio Showcase. Portfolio &amp; inquiries via
+              nosmith-exe.vercel.app · studio@nosmith.demo
+            </p>
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#77777D]">
+              <Mail className="h-3.5 w-3.5" /> SIMULATED STOREFRONT INBOX
+            </p>
+          </div>
+
+          <div id="privacy" className="border border-[#1f1f27] bg-[#111114] p-6 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#D6C9A7]">
+              <Shield className="h-4 w-4" />
+              <span>PRIVACY (DEMO)</span>
+            </div>
+            <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
+              This storefront is a fictional portfolio prototype. Cart items, mock orders, mock
+              bookings, and inventory edits are persisted strictly inside your browser&apos;s
+              LocalStorage and never leave your device.
+            </p>
+          </div>
+
+          <div id="terms" className="border border-[#1f1f27] bg-[#111114] p-6 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#C0C0C5]">
+              <span>TERMS OF SIMULATION</span>
+            </div>
+            <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
+              All INR prices, GST calculations, invoices, SKUs, and studio appointments are mock
+              demonstration records. No real financial transaction or physical shipment is created.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};
