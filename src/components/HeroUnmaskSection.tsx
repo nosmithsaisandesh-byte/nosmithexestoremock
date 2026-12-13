@@ -397,84 +397,72 @@ export const HeroUnmaskSection: React.FC<{ onScrollToRing?: () => void }> = ({
           <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-[#8D2338]" />
           <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-[#B8B8B8]/70" />
 
-          {/* Continuous 5.5s Loading.gif-inspired geometric morph accents flanking NOSMITH.EXE */}
-          {!shouldReduceMotion && (
-            <>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 80 48"
-                className="pointer-events-none hidden md:block absolute -left-2 top-1/2 -translate-y-1/2 w-12 h-8 opacity-85"
-                fill="none"
-              >
-                <motion.path
-                  stroke="#8D2338"
-                  strokeWidth="2"
-                  fill="rgba(57, 13, 25, 0.45)"
-                  d="M 10 12 L 32 12 L 42 24 L 32 36 L 10 36 L 20 24 Z"
-                  animate={{
-                    d: [
-                      'M 10 12 L 32 12 L 42 24 L 32 36 L 10 36 L 20 24 Z',
-                      'M 14 8 L 54 14 L 58 24 L 54 34 L 14 40 L 28 24 Z',
-                      'M 18 18 L 62 18 L 62 24 L 62 30 L 18 30 L 18 24 Z',
-                      'M 10 12 L 32 12 L 42 24 L 32 36 L 10 36 L 20 24 Z',
-                    ],
-                  }}
-                  transition={{ duration: 5.5, repeat: Infinity, ease: [0.22, 1, 0.36, 1] }}
-                />
-                <motion.path
-                  stroke="#B8B8B8"
-                  strokeWidth="1.2"
-                  d="M 28 16 L 48 16 L 54 24 L 48 32 L 28 32 L 34 24 Z"
-                  animate={{
-                    d: [
-                      'M 28 16 L 48 16 L 54 24 L 48 32 L 28 32 L 34 24 Z',
-                      'M 12 20 L 66 20 L 66 24 L 66 28 L 12 28 L 12 24 Z',
-                      'M 22 10 L 42 10 L 50 24 L 42 38 L 22 38 L 30 24 Z',
-                      'M 28 16 L 48 16 L 54 24 L 48 32 L 28 32 L 34 24 Z',
-                    ],
-                  }}
-                  transition={{ duration: 5.5, repeat: Infinity, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </svg>
+            {/* Continuous 3.167s Loading.svg-inspired kinetic shards & radiating lines flanking NOSMITH.EXE */}
+            {!shouldReduceMotion && (
+              <>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 80 48"
+                  className="pointer-events-none hidden md:block absolute -left-2 top-1/2 -translate-y-1/2 w-14 h-9 opacity-90"
+                  fill="none"
+                >
+                  <motion.path
+                    stroke="#ee0045"
+                    strokeWidth="2"
+                    fill="rgba(238, 0, 69, 0.28)"
+                    d="M 10 12 L 32 12 L 42 24 L 32 36 L 10 36 L 20 24 Z"
+                    animate={{
+                      rotate: [0, 360, 360],
+                      scale: [0.6, 1.05, 0.85, 0.6],
+                    }}
+                    transition={{ duration: 3.167, repeat: Infinity, ease: [0.42, 0, 0.54, 1] }}
+                    style={{ transformOrigin: '30px 24px' }}
+                  />
+                  <motion.line
+                    x1="44"
+                    y1="24"
+                    x2="74"
+                    y2="14"
+                    stroke="#ffbf00"
+                    strokeWidth="1.5"
+                    strokeDasharray="10 24"
+                    animate={{ strokeDashoffset: [34, 0, -34] }}
+                    transition={{ duration: 3.167, repeat: Infinity, ease: 'linear' }}
+                  />
+                </svg>
 
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 80 48"
-                className="pointer-events-none hidden md:block absolute -right-2 top-1/2 -translate-y-1/2 w-12 h-8 opacity-85"
-                fill="none"
-              >
-                <motion.path
-                  stroke="#8D2338"
-                  strokeWidth="2"
-                  fill="rgba(57, 13, 25, 0.45)"
-                  d="M 70 12 L 48 12 L 38 24 L 48 36 L 70 36 L 60 24 Z"
-                  animate={{
-                    d: [
-                      'M 70 12 L 48 12 L 38 24 L 48 36 L 70 36 L 60 24 Z',
-                      'M 66 8 L 26 14 L 22 24 L 26 34 L 66 40 L 52 24 Z',
-                      'M 62 18 L 18 18 L 18 24 L 18 30 L 62 30 L 62 24 Z',
-                      'M 70 12 L 48 12 L 38 24 L 48 36 L 70 36 L 60 24 Z',
-                    ],
-                  }}
-                  transition={{ duration: 5.5, repeat: Infinity, ease: [0.22, 1, 0.36, 1] }}
-                />
-                <motion.path
-                  stroke="#B8B8B8"
-                  strokeWidth="1.2"
-                  d="M 52 16 L 32 16 L 26 24 L 32 32 L 52 32 L 46 24 Z"
-                  animate={{
-                    d: [
-                      'M 52 16 L 32 16 L 26 24 L 32 32 L 52 32 L 46 24 Z',
-                      'M 68 20 L 14 20 L 14 24 L 14 28 L 68 28 L 68 24 Z',
-                      'M 58 10 L 38 10 L 30 24 L 38 38 L 58 38 L 50 24 Z',
-                      'M 52 16 L 32 16 L 26 24 L 32 32 L 52 32 L 46 24 Z',
-                    ],
-                  }}
-                  transition={{ duration: 5.5, repeat: Infinity, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </svg>
-            </>
-          )}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 80 48"
+                  className="pointer-events-none hidden md:block absolute -right-2 top-1/2 -translate-y-1/2 w-14 h-9 opacity-90"
+                  fill="none"
+                >
+                  <motion.path
+                    stroke="#660287"
+                    strokeWidth="2"
+                    fill="rgba(102, 2, 135, 0.32)"
+                    d="M 70 12 L 48 12 L 38 24 L 48 36 L 70 36 L 60 24 Z"
+                    animate={{
+                      rotate: [0, -360, -360],
+                      scale: [0.6, 1.05, 0.85, 0.6],
+                    }}
+                    transition={{ duration: 3.167, repeat: Infinity, ease: [0.42, 0, 0.54, 1] }}
+                    style={{ transformOrigin: '50px 24px' }}
+                  />
+                  <motion.line
+                    x1="36"
+                    y1="24"
+                    x2="6"
+                    y2="34"
+                    stroke="#ee0045"
+                    strokeWidth="1.5"
+                    strokeDasharray="10 24"
+                    animate={{ strokeDashoffset: [34, 0, -34] }}
+                    transition={{ duration: 3.167, repeat: Infinity, ease: 'linear' }}
+                  />
+                </svg>
+              </>
+            )}
 
           {/* Beat 2 (0.35s - 1.05s) + continuous 5.5s wdth morph */}
           <div className="relative overflow-hidden">
@@ -497,23 +485,23 @@ export const HeroUnmaskSection: React.FC<{ onScrollToRing?: () => void }> = ({
               <span className="text-[#E63242] animate-exe-broadcast">.EXE</span>
             </motion.h1>
 
-            {/* Beat 3 + Continuous 5.5s Oxblood & Bone Light Sweep across glyphs */}
+            {/* Beat 3 + Continuous 3.167s Loading.svg Crimson/Violet/Amber Light Sweep across glyphs */}
             {!shouldReduceMotion && (
               <motion.div
                 aria-hidden="true"
                 initial={{ x: '-110%', opacity: 0 }}
-                animate={{ x: '130%', opacity: [0, 0.85, 0.85, 0] }}
+                animate={{ x: '130%', opacity: [0, 0.9, 0.9, 0] }}
                 transition={{
-                  delay: 0.95,
-                  duration: 1.4,
+                  delay: 0.4,
+                  duration: 1.0,
                   repeat: Infinity,
-                  repeatDelay: 4.1,
+                  repeatDelay: 2.167,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="pointer-events-none absolute inset-y-0 left-0 w-1/3"
                 style={{
                   background:
-                    'linear-gradient(90deg, transparent 0%, rgba(141, 35, 56, 0.42) 44%, rgba(213, 201, 186, 0.34) 50%, rgba(141, 35, 56, 0.42) 56%, transparent 100%)',
+                    'linear-gradient(90deg, transparent 0%, rgba(238, 0, 69, 0.45) 35%, rgba(102, 2, 135, 0.35) 50%, rgba(255, 191, 0, 0.32) 65%, transparent 100%)',
                 }}
               />
             )}
