@@ -51,10 +51,10 @@ export const RAIL_CUTOUT_META: Record<string, RailCutoutMetric> = {
   },
   "signal": {
     "src": "/assets/products/cutouts/signal-cap-front.png",
-    "width": 879,
-    "height": 915,
-    "topOpaqueY": 13,
-    "hookAnchorX": 0.8095,
+    "width": 636,
+    "height": 508,
+    "topOpaqueY": 29,
+    "hookAnchorX": 0.5935,
     "targetHeight": 270
   },
   "system-failure": {

@@ -90,14 +90,16 @@ export const About: React.FC = () => {
               className="font-syne text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95]"
             />
             <p className="font-serif-editorial text-xl text-[#D5C9BA]">
-              Developer · Video Editor · Story Writer · Cybersecurity Aspirant
+              CREATOR // NOSMITH SAI SANDESH · HYDERABAD
             </p>
             <div className="space-y-4 font-sans-body text-base leading-relaxed text-[#B8B8B8]">
               <p>
-                &ldquo;I&rsquo;m Nosmith, a developer and cybersecurity aspirant. I build web tools, customize Linux, and study how systems are secured.&rdquo;
+                Beyond independent underground streetwear, Nosmith builds high-integrity full-stack
+                operational platforms and real-time field architectures.
               </p>
               <p>
-                SYS.ARCH: LINUX_X86_64 // CACHYOS · DESKTOP: HYPRLAND // CAELESTIA SHELL. I attended DevFest Hyderabad in 2026 and met Telangana&rsquo;s IT minister.
+                NOSMITH.EXE pairs brutalist 520GSM streetwear tailoring with synchronous digital
+                systems like Loc-in / GeoScout, built in Hyderabad.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -134,11 +136,11 @@ export const About: React.FC = () => {
           </div>
         </section>
 
-        {/* Extracted Systems, Security & Creative Engineering */}
+        {/* Loc-in / GeoScout Architecture & Creative Engineering */}
         <section className="space-y-8 border-b border-[#1d1d24] pb-16">
           <div>
             <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
-              NOSMITH.EXE // WORKSTATION_v2.0
+              NOSMITH.EXE // SYSTEM ARCHITECT · LOC-IN / GEOSCOUT
             </p>
             <GlitchDisplayText
               text="WHAT NOSMITH BUILT"
@@ -152,48 +154,55 @@ export const About: React.FC = () => {
             <div className="border border-[#212129] bg-[#0c0c10] p-6 space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs text-[#8D2338]">
                 <Cpu className="h-4 w-4" />
-                <span>CACHYOS / HYPRLAND</span>
+                <span>[01 // THE PROBLEM · LOC-IN / GEOSCOUT]</span>
               </div>
               <GlitchDisplayText
-                text="KERNEL & MEMORY TUNING"
+                text="01. THE PROBLEM"
                 as="h3"
                 delayIndex={2}
                 className="font-garment text-xl uppercase"
               />
               <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
-                Zen-kernel scheduling, BORE scheduler tuning, and low-latency cache management configured for local tool compilation. Rule-gated Hyprland workspace pinning preventing window jitter between security tooling, telemetry, and editors.
+                A financial loan consultancy relied on fragmented, paper-heavy field operations across
+                decentralized representatives. Lead data was delayed, difficult to audit, and prone
+                to costly submission redundancies.
               </p>
             </div>
 
             <div className="border border-[#212129] bg-[#0c0c10] p-6 space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs text-[#D5C9BA]">
                 <Shield className="h-4 w-4" />
-                <span>STATUS: LEARNING CYBERSECURITY</span>
+                <span>[02 // PIPELINE · END-TO-END]</span>
               </div>
               <GlitchDisplayText
-                text="LINUX SYSTEMS HARDENING"
+                text="02. END-TO-END WORKFLOW ARCHITECTURE"
                 as="h3"
                 delayIndex={3}
                 className="font-garment text-xl uppercase"
               />
               <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
-                Configuring Discretionary and Mandatory Access Controls, systemd process sandboxing, minimal kernel attack surfaces on Arch/CachyOS, and auditd logging pipelines.
+                Designed and built an integrated digital pipeline: mobile field scouts capture
+                applicant data with verified geo-coordinates, feeding directly into a role-gated
+                distributor Requests workspace for instant verification and automated underwriting
+                triage.
               </p>
             </div>
 
             <div className="border border-[#212129] bg-[#0c0c10] p-6 space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs text-[#B8B8B8]">
                 <Film className="h-4 w-4 text-[#8D2338]" />
-                <span>VELØX // @NOSMITHEXE</span>
+                <span>[03 // DELIVERABLE · GEOSCOUT]</span>
               </div>
               <GlitchDisplayText
-                text="MOTION & VIDEO EDITS"
+                text="03. WHAT NOSMITH BUILT"
                 as="h3"
                 delayIndex={4}
                 className="font-garment text-xl uppercase"
               />
               <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
-                Active editor within VELØX, a creative collective producing motion graphics, audio-reactive video edits, and typographic design packages. Started YouTube channel in 2019.
+                Full-stack responsive interface, real-time distributor verification queue, geo-tagged
+                intake validation, and audit logging to replace manual paperwork runs with
+                synchronous digital records.
               </p>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { KineticHeading } from './KineticHeading';
 
 interface GlitchDisplayTextProps {
   text: string;
@@ -9,35 +9,16 @@ interface GlitchDisplayTextProps {
 }
 
 /**
- * Architectural display heading with masked viewport rise + 4.2s continuous glitch loop.
+ * Architectural display heading powered by KineticHeading
+ * (Oxblood/Silver geometric leading bar + masked upward reveal + 5s specular sweep).
  */
 export const GlitchDisplayText: React.FC<GlitchDisplayTextProps> = ({
   text,
-  as: Tag = 'h2',
+  as = 'h2',
   className = '',
   delayIndex = 0,
 }) => {
-  const shouldReduceMotion = Boolean(useReducedMotion());
-
   return (
-    <Tag
-      data-text={text}
-      style={{ '--glitch-delay': `${delayIndex * 0.6}s` } as React.CSSProperties}
-      className={`glitch-loop-heading ${className}`}
-    >
-      <motion.span
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 14, filter: 'blur(6px)' }}
-        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{
-          duration: shouldReduceMotion ? 0 : 0.52,
-          delay: shouldReduceMotion ? 0 : delayIndex * 0.06,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-        className="inline-block"
-      >
-        {text}
-      </motion.span>
-    </Tag>
+    <KineticHeading text={text} as={as} className={className} delayIndex={delayIndex} />
   );
 };

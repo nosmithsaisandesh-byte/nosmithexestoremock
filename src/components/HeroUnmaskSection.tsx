@@ -490,9 +490,8 @@ export const HeroUnmaskSection: React.FC<{ onScrollToRing?: () => void }> = ({
                 duration: shouldReduceMotion ? 0 : 0.7,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`font-display uppercase leading-[0.88] text-[clamp(1.6rem,6.8vw,6.5rem)] text-center select-none whitespace-nowrap px-2 ${
-                shouldReduceMotion ? '' : 'animate-hero-wdth-morph'
-              }`}
+              className={`font-display uppercase leading-[0.88] text-[clamp(1.6rem,6.8vw,6.5rem)] text-center select-none whitespace-nowrap px-2 ${shouldReduceMotion ? '' : 'animate-hero-wdth-morph'
+                }`}
             >
               <span className="text-chrome">NOSMITH</span>
               <span className="text-[#8D2338]">.EXE</span>
@@ -518,8 +517,20 @@ export const HeroUnmaskSection: React.FC<{ onScrollToRing?: () => void }> = ({
                 }}
               />
             )}
+              {/* Geometric Oxblood & Brushed Silver Leading Bar matching KineticHeading */}
+              <motion.div
+                aria-hidden="true"
+                initial={shouldReduceMotion ? false : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: shouldReduceMotion ? 0 : 0.45, duration: shouldReduceMotion ? 0 : 0.55, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformOrigin: '0% 50%' }}
+                className="mx-auto mt-2 flex h-[2px] w-full max-w-[920px] overflow-hidden"
+              >
+                <span className="h-full w-3/4 bg-[#8D2338]" />
+                <span className="h-full w-1/4 bg-[#B8B8B8]/80" />
+              </motion.div>
+            </div>
           </div>
-        </div>
       </div>
 
       {/* Beat 4 (1.25s - 1.85s): Male Editorial Campaign Portrait & WebGL Unmask Canvas */}

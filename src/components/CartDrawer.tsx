@@ -29,7 +29,7 @@ export const CartDrawer: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setCartOpen(false)}
-            className="fixed inset-0 z-[110] bg-black/80"
+            className="fixed inset-0 z-50 bg-black/80"
           />
 
           <motion.aside
@@ -38,7 +38,7 @@ export const CartDrawer: React.FC = () => {
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 32, stiffness: 320 }}
             aria-label="Shopping Bag Drawer"
-            className="fixed top-0 right-0 z-[110] flex h-full w-full max-w-md flex-col border-l border-[rgba(213,201,186,0.18)] bg-[#080808] text-[#F2F0ED]"
+            className="fixed top-0 right-0 z-50 flex h-full w-full max-w-md flex-col border-l border-[rgba(213,201,186,0.18)] bg-[#080808] text-[#F2F0ED]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[rgba(213,201,186,0.14)] px-5 py-4">

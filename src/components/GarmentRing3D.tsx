@@ -39,7 +39,7 @@ const GARMENT_SPEC_BY_ID: Record<string, GarmentTextureSpec> = {
   signal: {
     cutout: '/assets/products/cutouts/signal-cap-front.png',
     normal: '/assets/textures/cotton-normal.png',
-    baseScale: 0.58, // Proportional headwear scale
+    baseScale: 0.42, // Proportional headwear scale
   },
 };
 
@@ -133,14 +133,53 @@ const GarmentMesh: React.FC<GarmentMeshProps> = ({
     return { colorMap: cm, normalMap: nm, roughMap: rm };
   }, [rawColorMap, rawNormalMap, rawRoughMap]);
 
-  // Smoothly curved cylindrical garment shell (NO spiky vertex displacement!)
+  // Gentle curved garment shell (eliminates self-occlusion clipping on headwear & garments)
+  const isCap = product.id === 'signal';
   const { outerGeo, innerGeo } = useMemo(() => {
-    const outer = new THREE.CylinderGeometry(1.4, 1.4, 2.0, 64, 64, true, -0.425, 0.85);
-    outer.translate(0, 0, -1.25);
-    const inner = new THREE.CylinderGeometry(1.36, 1.36, 2.0, 64, 64, true, -0.425, 0.85);
-    inner.translate(0, 0, -1.25);
+    const img = rawColorMap.image as { width?: number; height?: number } | undefined;
+    const aspect = img?.width && img?.height ? img.width / img.height : 1;
+    if (isCap) {
+      const capW = 1.65;
+      const capH = capW / Math.max(aspect, 0.8);
+      const outer = new THREE.PlaneGeometry(capW, capH, 24, 24);
+      const pos = outer.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const nx = pos.getX(i) / (capW * 0.5);
+        pos.setZ(i, (1 - nx * nx) * 0.14);
+      }
+      outer.computeVertexNormals();
+      const inner = outer.clone();
+      inner.translate(0, 0, -0.04);
+      return { outerGeo: outer, innerGeo: inner };
+    }
+    const height = 2.0;
+    const radius = 1.4;
+    const thetaLen = 0.85;
+    const zOff = -1.25;
+    const outer = new THREE.CylinderGeometry(
+      radius,
+      radius,
+      height,
+      64,
+      64,
+      true,
+      -thetaLen * 0.5,
+      thetaLen
+    );
+    outer.translate(0, 0, zOff);
+    const inner = new THREE.CylinderGeometry(
+      radius - 0.04,
+      radius - 0.04,
+      height,
+      64,
+      64,
+      true,
+      -thetaLen * 0.5,
+      thetaLen
+    );
+    inner.translate(0, 0, zOff);
     return { outerGeo: outer, innerGeo: inner };
-  }, []);
+  }, [isCap, rawColorMap]);
 
   const groupRef = useRef<THREE.Group>(null);
   const matRef = useRef<THREE.MeshStandardMaterial>(null);
@@ -271,7 +310,7 @@ const GarmentMesh: React.FC<GarmentMeshProps> = ({
         onHover(null);
       }}
     >
-      {/* Front Curved Garment Shell (alphaTest: 0.5, transparent: false for clean depth sorting) */}
+      {/* Front Curved Garment Shell (alphaTest: 0.45, depthWrite: true, DoubleSide) */}
       <mesh geometry={outerGeo} castShadow receiveShadow>
         <meshStandardMaterial
           ref={matRef}
@@ -281,9 +320,10 @@ const GarmentMesh: React.FC<GarmentMeshProps> = ({
           roughnessMap={roughMap}
           roughness={0.78}
           metalness={0.08}
-          alphaTest={0.5}
+          alphaTest={0.45}
+          depthWrite
           transparent={false}
-          side={THREE.FrontSide}
+          side={THREE.DoubleSide}
         />
       </mesh>
 
@@ -294,7 +334,8 @@ const GarmentMesh: React.FC<GarmentMeshProps> = ({
           color="#09090B"
           roughness={0.92}
           metalness={0.05}
-          alphaTest={0.5}
+          alphaTest={0.45}
+          depthWrite
           transparent={false}
           side={THREE.BackSide}
         />
@@ -595,7 +636,7 @@ export const GarmentRing3D: React.FC<GarmentRing3DProps> = ({
         <Canvas
           shadows
           dpr={[1, 2]}
-          camera={{ position: [0, 0.25, 7.6], fov: 38 }}
+          camera={{ position: [0, 0.25, 7.6], fov: 38, near: 0.1, far: 100 }}
           gl={{
             alpha: true,
             antialias: true,

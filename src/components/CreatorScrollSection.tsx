@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { GlitchDisplayText } from './GlitchDisplayText';
+import { KineticHeading } from './KineticHeading';
 
 const TOTAL_FRAMES = 192;
 
@@ -204,10 +204,10 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
         {/* Top Telemetry */}
         <div className="pointer-events-none absolute top-20 left-4 sm:left-8 z-20 font-mono text-[10px] tracking-[0.26em] text-[#B8B8B8]">
           <span className="text-[#8D2338] font-medium">
-            ABOUT // CREATOR ARCHIVE
+            {isCreator ? 'CREATOR // LOC-IN / GEOSCOUT' : '04 // NOCTURNAL CREATOR CINEMA'}
           </span>
           <span className="ml-3 hidden sm:inline text-[#D5C9BA]">
-            NOSMITH SAI SANDESH · HYDERABAD
+            CREATOR // NOSMITH SAI SANDESH · HYDERABAD
           </span>
         </div>
 
@@ -237,22 +237,19 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-none absolute left-4 sm:left-12 bottom-16 sm:bottom-24 z-20 max-w-2xl"
             >
-              <p className="font-serif-editorial text-xl sm:text-2xl text-[#D5C9BA]">
-                Chapter I // About Nosmith Sai Sandesh
+              <p className="font-mono text-[10px] tracking-[0.24em] text-[#D5C9BA]">
+                CREATOR // NOSMITH SAI SANDESH · HYDERABAD
               </p>
               <div className="mt-1">
-                <GlitchDisplayText
-                  text="NOSMITH SAI SANDESH"
+                <KineticHeading
+                  text="NOSMITH.EXE // SYSTEM ARCHITECT"
                   as="h2"
                   delayIndex={0}
                   className="font-syne text-3xl sm:text-5xl lg:text-6xl uppercase leading-[0.95] text-[#F2F0ED]"
                 />
               </div>
-              <p className="mt-2 font-mono text-[11px] tracking-[0.2em] text-[#E63242]">
-                DEVELOPER · VIDEO EDITOR · STORY WRITER · CYBERSECURITY ASPIRANT
-              </p>
               <p className="mt-3 font-sans-body text-sm sm:text-base leading-relaxed text-[#D5C9BA] bg-[#080808] p-4 border border-[rgba(213,201,186,0.16)] border-l-2 border-l-[#8D2338]">
-                &ldquo;I&rsquo;m Nosmith, a developer and cybersecurity aspirant. I build web tools, customize Linux, and study how systems are secured.&rdquo;
+                Beyond independent underground streetwear, Nosmith builds high-integrity full-stack operational platforms and real-time field architectures.
               </p>
             </motion.div>
           )}
@@ -267,16 +264,16 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
               className="pointer-events-none absolute right-12 sm:right-20 top-1/3 z-20 max-w-md border border-[rgba(213,201,186,0.18)] border-l-2 border-l-[#8D2338] bg-[#080808] p-5 sm:p-6"
             >
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#8D2338]">
-                [02 // SYS.ARCH: LINUX_X86_64 // CACHYOS · HYPRLAND]
+                [01 // THE PROBLEM · LOC-IN / GEOSCOUT]
               </p>
-              <GlitchDisplayText
-                text="KERNEL & SYSTEMS HARDENING"
+              <KineticHeading
+                text="01. THE PROBLEM"
                 as="h3"
                 delayIndex={1}
                 className="mt-2 font-garment text-2xl sm:text-3xl uppercase text-[#F2F0ED]"
               />
               <p className="mt-2 font-sans-body text-xs sm:text-sm leading-relaxed text-[#D5C9BA]">
-                Zen-kernel scheduling, BORE scheduler tuning, and low-latency cache management configured for local tool compilation—paired with Discretionary and Mandatory Access Controls, systemd process sandboxing, and auditd logging pipelines.
+                A financial loan consultancy relied on fragmented, paper-heavy field operations across decentralized representatives. Lead data was delayed, difficult to audit, and prone to costly submission redundancies.
               </p>
             </motion.div>
           )}
@@ -291,16 +288,16 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
               className="pointer-events-none absolute left-4 sm:left-12 top-1/3 z-20 max-w-md border border-[rgba(213,201,186,0.18)] border-l-2 border-l-[#8D2338] bg-[#390D19]/80 p-5 sm:p-6"
             >
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#B8B8B8]">
-                [03 // VELØX COLLECTIVE · DEVFEST HYDERABAD 2026]
+                [02 // PIPELINE · END-TO-END ARCHITECTURE]
               </p>
-              <GlitchDisplayText
-                text="MOTION & VISUAL EDITS"
+              <KineticHeading
+                text="02. END-TO-END WORKFLOW ARCHITECTURE"
                 as="h3"
                 delayIndex={2}
                 className="mt-2 font-garment text-2xl sm:text-3xl uppercase text-[#F2F0ED]"
               />
               <p className="mt-2 font-sans-body text-xs sm:text-sm leading-relaxed text-[#D5C9BA]">
-                Active editor within VELØX, a creative collective producing motion graphics, audio-reactive video edits, and typographic design packages. Attended DevFest Hyderabad in 2026 and met Telangana&rsquo;s IT minister.
+                Designed and built an integrated digital pipeline: mobile field scouts capture applicant data with verified geo-coordinates, feeding directly into a role-gated distributor Requests workspace for instant verification and automated underwriting triage.
               </p>
             </motion.div>
           )}
@@ -314,11 +311,18 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-auto absolute inset-x-4 bottom-12 sm:bottom-16 z-20 mx-auto max-w-2xl text-center bg-[#080808] border border-[rgba(213,201,186,0.2)] p-6"
             >
-              <p className="font-serif-editorial text-2xl sm:text-[28px] text-[#F2F0ED]">
-                &ldquo;No uniform. No permission. Explore DROP_001 or book a private studio fitting.&rdquo;
+              <p className="font-mono text-[10px] tracking-[0.22em] text-[#8D2338]">
+                [03 // DELIVERABLE · WHAT NOSMITH BUILT]
               </p>
-              <p className="mt-2 font-mono text-[10px] tracking-[0.22em] text-[#D5C9BA]">
-                NOT MADE TO FIT IN. // EST. 2026
+              <KineticHeading
+                text="03. WHAT NOSMITH BUILT"
+                as="h3"
+                delayIndex={3}
+                barAlign="center"
+                className="mt-2 font-garment text-2xl sm:text-3xl uppercase text-[#F2F0ED]"
+              />
+              <p className="mt-3 font-sans-body text-xs sm:text-sm leading-relaxed text-[#D5C9BA]">
+                Full-stack responsive interface, real-time distributor verification queue, geo-tagged intake validation, and audit logging to replace manual paperwork runs with synchronous digital records.
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 <Link

@@ -202,7 +202,14 @@ for gid, src_name, dst_name, target_h in GARMENTS:
         raise RuntimeError(f'Empty cutout for {gid}')
 
     x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
-    trimmed = clean.crop((x0, y0, x1, y1))
+    pad = 16 if gid == 'signal' else 0
+    cropped = clean.crop((x0, y0, x1, y1))
+    if pad > 0:
+        cw, ch = cropped.size
+        trimmed = Image.new('RGBA', (cw + pad * 2, ch + pad * 2), (0, 0, 0, 0))
+        trimmed.paste(cropped, (pad, pad))
+    else:
+        trimmed = cropped
 
     t_arr = np.array(trimmed)[:, :, 3] > 28
     th, tw = t_arr.shape

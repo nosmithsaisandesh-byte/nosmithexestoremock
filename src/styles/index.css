@@ -128,7 +128,7 @@
   position: relative;
   display: inline-block;
   color: var(--ink-white);
-  animation: glitch-main-cycle 4.2s infinite;
+  animation: glitch-main-cycle 3.2s infinite;
   animation-delay: var(--glitch-delay, 0s);
 }
 
@@ -138,18 +138,19 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 2;
   opacity: 0;
 }
 
 .glitch-loop-heading::before {
   color: #E63242;
-  animation: glitch-crimson-slice 4.2s infinite;
+  animation: glitch-crimson-slice 3.2s infinite;
   animation-delay: var(--glitch-delay, 0s);
 }
 
 .glitch-loop-heading::after {
   color: #C0C0C5;
-  animation: glitch-chrome-slice 4.2s infinite;
+  animation: glitch-chrome-slice 3.2s infinite;
   animation-delay: var(--glitch-delay, 0s);
 }
 

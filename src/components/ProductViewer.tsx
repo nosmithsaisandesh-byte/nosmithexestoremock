@@ -37,9 +37,8 @@ export const ProductViewer: React.FC<ProductViewerProps> = ({ angles, productNam
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
             onClick={() => setZoomed((z) => !z)}
-            className={`h-full w-full object-cover transition-transform duration-300 ${
-              zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
-            }`}
+            className={`h-full w-full object-cover transition-transform duration-300 ${zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
+              }`}
           />
         </AnimatePresence>
 
@@ -95,11 +94,10 @@ export const ProductViewer: React.FC<ProductViewerProps> = ({ angles, productNam
               setActiveIndex(idx);
               setZoomed(false);
             }}
-            className={`group relative aspect-[3/4] overflow-hidden border transition-all cursor-pointer ${
-              idx === safeIndex
-                ? 'border-[#8D2338] ring-1 ring-[#8D2338]'
-                : 'border-[rgba(213,201,186,0.16)] opacity-65 hover:opacity-100'
-            }`}
+            className={`group relative aspect-[3/4] overflow-hidden border transition-all cursor-pointer ${idx === safeIndex
+              ? 'border-[#8D2338] ring-1 ring-[#8D2338]'
+              : 'border-[rgba(213,201,186,0.16)] opacity-65 hover:opacity-100'
+              }`}
           >
             <img
               src={angle.src}
