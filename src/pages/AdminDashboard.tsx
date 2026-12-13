@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { GlitchDisplayText } from '../components/GlitchDisplayText';
 import {
   AlertTriangle,
   Calendar,
@@ -160,9 +161,12 @@ export const AdminDashboard: React.FC = () => {
             <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
               INTERNAL CONSOLE // NOSMITH.EXE
             </p>
-            <h1 className="mt-1 font-display text-3xl sm:text-4xl uppercase tracking-tight">
-              ADMIN & BILLING [DEMO]
-            </h1>
+            <GlitchDisplayText
+              text="ADMIN & BILLING [DEMO]"
+              as="h1"
+              delayIndex={0}
+              className="mt-1 font-display text-3xl sm:text-4xl uppercase tracking-tight"
+            />
           </div>
 
           <div className="flex flex-wrap gap-2">

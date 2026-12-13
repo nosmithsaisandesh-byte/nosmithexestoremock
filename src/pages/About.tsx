@@ -81,23 +81,23 @@ export const About: React.FC = () => {
             className="lg:col-span-6 space-y-6"
           >
             <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
-              ABOUT THE CREATOR // NOSMITH SAI SANDESH
+              ABOUT NOSMITH SAI SANDESH // NOSMITH.EXE
             </p>
             <GlitchDisplayText
-              text="NOT MADE TO FIT IN."
+              text="NOSMITH SAI SANDESH"
               as="h1"
               delayIndex={0}
               className="font-syne text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95]"
             />
             <p className="font-serif-editorial text-xl text-[#D5C9BA]">
-              Founder &amp; Creative Director — Hyderabad · Tokyo
+              Developer · Video Editor · Story Writer · Cybersecurity Aspirant
             </p>
             <div className="space-y-4 font-sans-body text-base leading-relaxed text-[#B8B8B8]">
               <p>
-                &ldquo;Founded by Nosmith Sai Sandesh, NOSMITH.EXE is an independent underground streetwear label rejecting sterile luxury templates in favor of raw silhouette volume, heavy-gauge textiles, and rebellious individuality.&rdquo;
+                &ldquo;I&rsquo;m Nosmith, a developer and cybersecurity aspirant. I build web tools, customize Linux, and study how systems are secured.&rdquo;
               </p>
               <p>
-                NOSMITH.EXE bridges brutalist industrial pattern engineering, custom 520GSM brushed fleece, and kinetic editorial direction with oversized Y2K silhouettes built for the underground.
+                SYS.ARCH: LINUX_X86_64 // CACHYOS · DESKTOP: HYPRLAND // CAELESTIA SHELL. I attended DevFest Hyderabad in 2026 and met Telangana&rsquo;s IT minister.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -138,10 +138,10 @@ export const About: React.FC = () => {
         <section className="space-y-8 border-b border-[#1d1d24] pb-16">
           <div>
             <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
-              DROP_001 // ATELIER STANDARD
+              NOSMITH.EXE // WORKSTATION_v2.0
             </p>
             <GlitchDisplayText
-              text="HEAVYWEIGHT CONSTRUCTION"
+              text="WHAT NOSMITH BUILT"
               as="h2"
               delayIndex={1}
               className="mt-2 font-syne text-3xl sm:text-4xl uppercase"
@@ -152,36 +152,48 @@ export const About: React.FC = () => {
             <div className="border border-[#212129] bg-[#0c0c10] p-6 space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs text-[#8D2338]">
                 <Cpu className="h-4 w-4" />
-                <span>DROP_001 // ATELIER STANDARD</span>
+                <span>CACHYOS / HYPRLAND</span>
               </div>
-              <h3 className="font-garment text-xl uppercase">HEAVYWEIGHT CONSTRUCTION</h3>
+              <GlitchDisplayText
+                text="KERNEL & MEMORY TUNING"
+                as="h3"
+                delayIndex={2}
+                className="font-garment text-xl uppercase"
+              />
               <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
-                520GSM custom-milled cotton fleece, 14oz sulfur-dyed raw denim, and reinforced
-                crimson cross-seam detailing—cut in exaggerated Y2K proportions with zero compromise.
+                Zen-kernel scheduling, BORE scheduler tuning, and low-latency cache management configured for local tool compilation. Rule-gated Hyprland workspace pinning preventing window jitter between security tooling, telemetry, and editors.
               </p>
             </div>
 
             <div className="border border-[#212129] bg-[#0c0c10] p-6 space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs text-[#D5C9BA]">
                 <Shield className="h-4 w-4" />
-                <span>HARDWARE &amp; REINFORCEMENT</span>
+                <span>STATUS: LEARNING CYBERSECURITY</span>
               </div>
-              <h3 className="font-garment text-xl uppercase">CUSTOM METALWORK</h3>
+              <GlitchDisplayText
+                text="LINUX SYSTEMS HARDENING"
+                as="h3"
+                delayIndex={3}
+                className="font-garment text-xl uppercase"
+              />
               <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
-                Die-cast stainless D-rings, heavy two-way YKK zippers, detachable wallet chains,
-                and exposed crimson cross-stitching engineered to age gracefully with wear.
+                Configuring Discretionary and Mandatory Access Controls, systemd process sandboxing, minimal kernel attack surfaces on Arch/CachyOS, and auditd logging pipelines.
               </p>
             </div>
 
             <div className="border border-[#212129] bg-[#0c0c10] p-6 space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs text-[#B8B8B8]">
                 <Film className="h-4 w-4 text-[#8D2338]" />
-                <span>EDITORIAL ARCHIVE</span>
+                <span>VELØX // @NOSMITHEXE</span>
               </div>
-              <h3 className="font-garment text-xl uppercase">MOTION &amp; DIRECTION</h3>
+              <GlitchDisplayText
+                text="MOTION & VIDEO EDITS"
+                as="h3"
+                delayIndex={4}
+                className="font-garment text-xl uppercase"
+              />
               <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
-                Inspired by early-2000s Japanese fashion zines and nocturnal concrete architecture—pairing
-                kinetic visual direction with heavyweight physical silhouettes.
+                Active editor within VELØX, a creative collective producing motion graphics, audio-reactive video edits, and typographic design packages. Started YouTube channel in 2019.
               </p>
             </div>
           </div>

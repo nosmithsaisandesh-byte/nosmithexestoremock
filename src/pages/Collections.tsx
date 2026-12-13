@@ -68,9 +68,12 @@ export const Collections: React.FC = () => {
                       </span>
                       <span className="text-[#77777D]">{col.season}</span>
                     </div>
-                    <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-tight">
-                      {col.title}
-                    </h2>
+                    <GlitchDisplayText
+                      text={col.title}
+                      as="h2"
+                      delayIndex={idx}
+                      className="font-display text-3xl sm:text-4xl uppercase tracking-tight"
+                    />
                     <p className="font-mono text-xs tracking-[0.18em] text-[#D5C9BA] uppercase">
                       {col.subtitle}
                     </p>

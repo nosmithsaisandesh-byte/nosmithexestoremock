@@ -10,6 +10,7 @@ import { ProductViewer } from '../components/ProductViewer';
 import { SizeSelector } from '../components/SizeSelector';
 import { ColourSelector } from '../components/ColourSelector';
 import { ProductCard } from '../components/ProductCard';
+import { GlitchDisplayText } from '../components/GlitchDisplayText';
 import { formatINR } from '../utils/format';
 import type { ColorOption, Product, Size } from '../types';
 
@@ -206,9 +207,12 @@ const ProductDetailsInner: React.FC<{ product: Product; products: Product[] }> =
                 </span>
               </div>
 
-              <h1 className="font-garment text-3xl sm:text-4xl uppercase tracking-tight text-[#F2F0ED]">
-                {product.name}
-              </h1>
+              <GlitchDisplayText
+                text={product.name}
+                as="h1"
+                delayIndex={0}
+                className="font-garment text-3xl sm:text-4xl uppercase tracking-tight text-[#F2F0ED]"
+              />
               <p className="font-mono text-xs text-[#D5C9BA] uppercase">{product.subtitle}</p>
 
               <div className="flex items-baseline gap-3 pt-1">
@@ -351,9 +355,12 @@ const ProductDetailsInner: React.FC<{ product: Product; products: Product[] }> =
           <div className="mb-8 flex items-end justify-between">
             <div>
               <p className="font-mono text-[10px] tracking-[0.25em] text-[#8D2338]">PAIR WITH</p>
-              <h2 className="mt-1 font-syne text-2xl sm:text-3xl uppercase text-[#F2F0ED]">
-                MORE FROM DROP_001
-              </h2>
+              <GlitchDisplayText
+                text="MORE FROM DROP_001"
+                as="h2"
+                delayIndex={1}
+                className="mt-1 font-syne text-2xl sm:text-3xl uppercase text-[#F2F0ED]"
+              />
             </div>
             <Link
               to="/shop"

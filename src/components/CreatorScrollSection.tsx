@@ -131,11 +131,11 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
       let drawW: number;
       let drawH: number;
       if (canAspect > imgAspect) {
-        drawW = pw * 1.07;
-        drawH = (pw / imgAspect) * 1.07;
+        drawW = pw * 1.11;
+        drawH = (pw / imgAspect) * 1.11;
       } else {
-        drawH = ph * 1.07;
-        drawW = ph * imgAspect * 1.07;
+        drawH = ph * 1.11;
+        drawW = ph * imgAspect * 1.11;
       }
       const dx = (pw - drawW) * 0.5;
       const dy = (ph - drawH) * 0.5;
@@ -197,17 +197,17 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 50% 45%, transparent 48%, #080808 94%), linear-gradient(to bottom, #080808 0%, transparent 14%, transparent 84%, #080808 100%)',
+              'radial-gradient(circle at 100% 100%, #080808 0%, #080808 10%, transparent 24%), radial-gradient(circle at 50% 45%, transparent 46%, #080808 92%), linear-gradient(to bottom, #080808 0%, transparent 14%, transparent 84%, #080808 100%)',
           }}
         />
 
         {/* Top Telemetry */}
         <div className="pointer-events-none absolute top-20 left-4 sm:left-8 z-20 font-mono text-[10px] tracking-[0.26em] text-[#B8B8B8]">
           <span className="text-[#8D2338] font-medium">
-            {isCreator ? 'ABOUT // ATELIER ARCHIVE' : '04 // NOCTURNAL CREATOR CINEMA'}
+            ABOUT // CREATOR ARCHIVE
           </span>
           <span className="ml-3 hidden sm:inline text-[#D5C9BA]">
-            ABOUT THE CREATOR // NOSMITH.EXE — HYDERABAD · TOKYO
+            NOSMITH SAI SANDESH · HYDERABAD
           </span>
         </div>
 
@@ -231,25 +231,28 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
           {activeChapter === 1 && (
             <motion.div
               key="ch1"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
+              initial={{ opacity: 0, y: 24, skewX: -4, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, skewX: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -18, skewX: 3, filter: 'blur(6px)' }}
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-none absolute left-4 sm:left-12 bottom-16 sm:bottom-24 z-20 max-w-2xl"
             >
               <p className="font-serif-editorial text-xl sm:text-2xl text-[#D5C9BA]">
-                ABOUT THE CREATOR // NOSMITH.EXE — HYDERABAD · TOKYO
+                Chapter I // About Nosmith Sai Sandesh
               </p>
               <div className="mt-1">
                 <GlitchDisplayText
-                  text="THE ARCHITECT OF NOSMITH.EXE"
+                  text="NOSMITH SAI SANDESH"
                   as="h2"
                   delayIndex={0}
                   className="font-syne text-3xl sm:text-5xl lg:text-6xl uppercase leading-[0.95] text-[#F2F0ED]"
                 />
               </div>
-              <p className="mt-4 font-sans-body text-sm sm:text-base leading-relaxed text-[#D5C9BA] bg-[#080808] p-4 border border-[rgba(213,201,186,0.16)] border-l-2 border-l-[#8D2338]">
-                Founded by Nosmith Sai Sandesh, NOSMITH.EXE is an independent underground streetwear label rejecting sterile luxury templates in favor of raw silhouette volume, heavy-gauge textiles, and rebellious individuality.
+              <p className="mt-2 font-mono text-[11px] tracking-[0.2em] text-[#E63242]">
+                DEVELOPER · VIDEO EDITOR · STORY WRITER · CYBERSECURITY ASPIRANT
+              </p>
+              <p className="mt-3 font-sans-body text-sm sm:text-base leading-relaxed text-[#D5C9BA] bg-[#080808] p-4 border border-[rgba(213,201,186,0.16)] border-l-2 border-l-[#8D2338]">
+                &ldquo;I&rsquo;m Nosmith, a developer and cybersecurity aspirant. I build web tools, customize Linux, and study how systems are secured.&rdquo;
               </p>
             </motion.div>
           )}
@@ -257,23 +260,23 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
           {activeChapter === 2 && (
             <motion.div
               key="ch2"
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: 32, skewX: -4, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, x: 0, skewX: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, x: -24, skewX: 3, filter: 'blur(6px)' }}
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-none absolute right-12 sm:right-20 top-1/3 z-20 max-w-md border border-[rgba(213,201,186,0.18)] border-l-2 border-l-[#8D2338] bg-[#080808] p-5 sm:p-6"
             >
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#8D2338]">
-                [02 // TEXTILE WEIGHT · 520GSM FLEECE &amp; 14OZ DENIM]
+                [02 // SYS.ARCH: LINUX_X86_64 // CACHYOS · HYPRLAND]
               </p>
               <GlitchDisplayText
-                text="HEAVYWEIGHT GARMENT ENGINEERING"
+                text="KERNEL & SYSTEMS HARDENING"
                 as="h3"
                 delayIndex={1}
                 className="mt-2 font-garment text-2xl sm:text-3xl uppercase text-[#F2F0ED]"
               />
               <p className="mt-2 font-sans-body text-xs sm:text-sm leading-relaxed text-[#D5C9BA]">
-                Every piece in DROP_001 is cut from 520GSM brushed fleece, double-knee bull denim, and coated technical ripstop—reinforced with exposed crimson cross-stitching, die-cast steel D-rings, and custom hardware.
+                Zen-kernel scheduling, BORE scheduler tuning, and low-latency cache management configured for local tool compilation—paired with Discretionary and Mandatory Access Controls, systemd process sandboxing, and auditd logging pipelines.
               </p>
             </motion.div>
           )}
@@ -281,23 +284,23 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
           {activeChapter === 3 && (
             <motion.div
               key="ch3"
-              initial={{ opacity: 0, x: -24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: -32, skewX: 4, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, x: 0, skewX: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, x: 24, skewX: -3, filter: 'blur(6px)' }}
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-none absolute left-4 sm:left-12 top-1/3 z-20 max-w-md border border-[rgba(213,201,186,0.18)] border-l-2 border-l-[#8D2338] bg-[#390D19]/80 p-5 sm:p-6"
             >
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#B8B8B8]">
-                [03 // DROP_001 // SILHOUETTE ARCHITECTURE]
+                [03 // VELØX COLLECTIVE · DEVFEST HYDERABAD 2026]
               </p>
               <GlitchDisplayText
-                text="BUILT FOR THE UNDERGROUND"
+                text="MOTION & VISUAL EDITS"
                 as="h3"
                 delayIndex={2}
                 className="mt-2 font-garment text-2xl sm:text-3xl uppercase text-[#F2F0ED]"
               />
               <p className="mt-2 font-sans-body text-xs sm:text-sm leading-relaxed text-[#D5C9BA]">
-                Inspired by early-2000s Japanese editorial zines and brutalist street architecture—oversized drops, distressed washes, and utilitarian pocketing engineered to age with wear.
+                Active editor within VELØX, a creative collective producing motion graphics, audio-reactive video edits, and typographic design packages. Attended DevFest Hyderabad in 2026 and met Telangana&rsquo;s IT minister.
               </p>
             </motion.div>
           )}
@@ -305,9 +308,9 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
           {activeChapter === 4 && (
             <motion.div
               key="ch4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
+              initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -16, filter: 'blur(6px)' }}
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-auto absolute inset-x-4 bottom-12 sm:bottom-16 z-20 mx-auto max-w-2xl text-center bg-[#080808] border border-[rgba(213,201,186,0.2)] p-6"
             >

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, MapPin, Sparkles, Video } from 'lucide-react';
 import { BookingCalendar } from '../components/BookingCalendar';
 import { BookingForm } from '../components/BookingForm';
+import { GlitchDisplayText } from '../components/GlitchDisplayText';
 import { STUDIO_TIME_SLOTS } from '../data/mockBookings';
 import { useStore } from '../context/StoreContext';
 import type { SessionType, StudioBooking } from '../types';
@@ -66,9 +67,12 @@ export const Booking: React.FC = () => {
               <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
                 PRIVATE APPOINTMENTS // LOWER PAREL & VIRTUAL
               </p>
-              <h1 className="mt-2 font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight">
-                NOSMITH.EXE STUDIO SESSIONS
-              </h1>
+              <GlitchDisplayText
+                text="NOSMITH.EXE STUDIO SESSIONS"
+                as="h1"
+                delayIndex={0}
+                className="mt-2 font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight"
+              />
             </div>
             <div className="flex items-center gap-2 border border-[#D5C9BA]/40 bg-[#0c0c10] px-3.5 py-2 font-mono text-[10px] tracking-[0.18em] text-[#D5C9BA]">
               <AlertCircle className="h-3.5 w-3.5 text-[#8D2338]" />

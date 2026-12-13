@@ -9,7 +9,7 @@ interface GlitchDisplayTextProps {
 }
 
 /**
- * Controlled architectural display heading with smooth masked rise on viewport entry.
+ * Architectural display heading with masked viewport rise + 4.2s continuous glitch loop.
  */
 export const GlitchDisplayText: React.FC<GlitchDisplayTextProps> = ({
   text,
@@ -20,10 +20,14 @@ export const GlitchDisplayText: React.FC<GlitchDisplayTextProps> = ({
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   return (
-    <Tag className={`editorial-display-heading ${className}`}>
+    <Tag
+      data-text={text}
+      style={{ '--glitch-delay': `${delayIndex * 0.6}s` } as React.CSSProperties}
+      className={`glitch-loop-heading ${className}`}
+    >
       <motion.span
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 14, filter: 'blur(6px)' }}
+        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{
           duration: shouldReduceMotion ? 0 : 0.52,

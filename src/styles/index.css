@@ -117,11 +117,133 @@
   animation: oxblood-scan-sweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Crisp sharp architectural heading with subtle hairline anchor */
+/* Crisp sharp architectural heading + 4.2s continuous glitch in-and-out loop */
 .editorial-display-heading {
   position: relative;
   display: inline-block;
   color: var(--ink-white);
+}
+
+.glitch-loop-heading {
+  position: relative;
+  display: inline-block;
+  color: var(--ink-white);
+  animation: glitch-main-cycle 4.2s infinite;
+  animation-delay: var(--glitch-delay, 0s);
+}
+
+.glitch-loop-heading::before,
+.glitch-loop-heading::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch-loop-heading::before {
+  color: #E63242;
+  animation: glitch-crimson-slice 4.2s infinite;
+  animation-delay: var(--glitch-delay, 0s);
+}
+
+.glitch-loop-heading::after {
+  color: #C0C0C5;
+  animation: glitch-chrome-slice 4.2s infinite;
+  animation-delay: var(--glitch-delay, 0s);
+}
+
+@keyframes glitch-main-cycle {
+  0%, 76%, 95%, 100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  78% {
+    transform: translate3d(-4px, 0, 0) skewX(-3deg);
+    opacity: 0.72;
+    filter: blur(0.6px);
+  }
+  81% {
+    transform: translate3d(5px, 0, 0) skewX(2deg);
+    opacity: 0.45;
+  }
+  85% {
+    transform: translate3d(-6px, 0, 0);
+    opacity: 0.85;
+  }
+  89% {
+    transform: translate3d(4px, 0, 0);
+    opacity: 0.65;
+  }
+  92% {
+    transform: translate3d(-2px, 0, 0);
+    opacity: 0.92;
+  }
+}
+
+@keyframes glitch-crimson-slice {
+  0%, 76%, 94%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+  78% {
+    opacity: 0.85;
+    transform: translate3d(-6px, 0, 0);
+    clip-path: inset(12% 0 58% 0);
+  }
+  82% {
+    opacity: 0.75;
+    transform: translate3d(6px, 0, 0);
+    clip-path: inset(52% 0 18% 0);
+  }
+  86% {
+    opacity: 0.9;
+    transform: translate3d(-8px, 0, 0);
+    clip-path: inset(34% 0 42% 0);
+  }
+  90% {
+    opacity: 0.65;
+    transform: translate3d(4px, 0, 0);
+    clip-path: inset(70% 0 8% 0);
+  }
+}
+
+@keyframes glitch-chrome-slice {
+  0%, 76%, 94%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+  79% {
+    opacity: 0.75;
+    transform: translate3d(6px, 0, 0);
+    clip-path: inset(44% 0 28% 0);
+  }
+  83% {
+    opacity: 0.8;
+    transform: translate3d(-5px, 0, 0);
+    clip-path: inset(10% 0 65% 0);
+  }
+  87% {
+    opacity: 0.85;
+    transform: translate3d(10px, 0, 0);
+    clip-path: inset(60% 0 14% 0);
+  }
+  91% {
+    opacity: 0.55;
+    transform: translate3d(-4px, 0, 0);
+    clip-path: inset(22% 0 52% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-loop-heading,
+  .glitch-loop-heading::before,
+  .glitch-loop-heading::after {
+    animation: none !important;
+  }
 }
 
 /* Architectural geometric cuts (sharp 0-2px discipline) */

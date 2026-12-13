@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Minus, Plus, ShoppingBag, Tag, Trash2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { GlitchDisplayText } from '../components/GlitchDisplayText';
 import { formatINR } from '../utils/format';
 import type { Size } from '../types';
 
@@ -42,9 +43,12 @@ export const Cart: React.FC = () => {
             <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
               BAG // SIMULATED ORDER
             </p>
-            <h1 className="mt-2 font-display text-4xl sm:text-5xl uppercase tracking-tight">
-              SHOPPING BAG
-            </h1>
+            <GlitchDisplayText
+              text="SHOPPING BAG"
+              as="h1"
+              delayIndex={0}
+              className="mt-2 font-display text-4xl sm:text-5xl uppercase tracking-tight"
+            />
           </div>
           <Link
             to="/shop"

@@ -5,7 +5,6 @@ import { ArrowRight, Calendar, CheckCircle2, ZoomIn } from 'lucide-react';
 import { HeroUnmaskSection } from '../components/HeroUnmaskSection';
 import { HeroRingSection } from '../components/HeroRingSection';
 import { DiagonalRailSection } from '../components/DiagonalRailSection';
-import { CreatorScrollSection } from '../components/CreatorScrollSection';
 import { VideoSection } from '../components/VideoSection';
 import { ProductCard } from '../components/ProductCard';
 import { GlitchDisplayText } from '../components/GlitchDisplayText';
@@ -76,10 +75,7 @@ export const Home: React.FC = () => {
       {/* SECTION 03: DIAGONAL GARMENT-RAIL ARCHIVE */}
       <DiagonalRailSection />
 
-      {/* SECTION 04: SCROLL-SCRUBBED NOCTURNAL CREATOR CINEMA (400VH STICKY STAGE) */}
-      <CreatorScrollSection mode="editorial" />
-
-      {/* SECTION 05: 16-SECOND DUAL-CLIP CAMPAIGN FILM */}
+      {/* SECTION 04: 16-SECOND DUAL-CLIP CAMPAIGN FILM */}
       <VideoSection />
 
       {/* SECTION 05B: ASYMMETRIC BORDERLESS EDITORIAL LOOKBOOK */}
