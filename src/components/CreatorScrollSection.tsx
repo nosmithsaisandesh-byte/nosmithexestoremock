@@ -233,8 +233,8 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
               key="ch1"
               initial={{ opacity: 0, y: 24, skewX: -4, filter: 'blur(8px)' }}
               animate={{ opacity: 1, y: 0, skewX: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -18, skewX: 3, filter: 'blur(6px)' }}
-              transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -12, transition: { duration: 0.18 } }}
+              transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-none absolute left-4 sm:left-12 bottom-16 sm:bottom-24 z-20 max-w-2xl"
             >
               <p className="font-mono text-[10px] tracking-[0.24em] text-[#D5C9BA]">
@@ -245,6 +245,7 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
                   text="NOSMITH.EXE // SYSTEM ARCHITECT"
                   as="h2"
                   delayIndex={0}
+                  immediate
                   className="font-syne text-3xl sm:text-5xl lg:text-6xl uppercase leading-[0.95] text-[#F2F0ED]"
                 />
               </div>
@@ -259,8 +260,8 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
               key="ch2"
               initial={{ opacity: 0, x: 32, skewX: -4, filter: 'blur(8px)' }}
               animate={{ opacity: 1, x: 0, skewX: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, x: -24, skewX: 3, filter: 'blur(6px)' }}
-              transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, x: -16, transition: { duration: 0.18 } }}
+              transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-none absolute right-12 sm:right-20 top-1/3 z-20 max-w-md border border-[rgba(213,201,186,0.18)] border-l-2 border-l-[#8D2338] bg-[#080808] p-5 sm:p-6"
             >
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#8D2338]">
@@ -270,6 +271,7 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
                 text="01. THE PROBLEM"
                 as="h3"
                 delayIndex={1}
+                immediate
                 className="mt-2 font-garment text-2xl sm:text-3xl uppercase text-[#F2F0ED]"
               />
               <p className="mt-2 font-sans-body text-xs sm:text-sm leading-relaxed text-[#D5C9BA]">
@@ -283,8 +285,8 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
               key="ch3"
               initial={{ opacity: 0, x: -32, skewX: 4, filter: 'blur(8px)' }}
               animate={{ opacity: 1, x: 0, skewX: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, x: 24, skewX: -3, filter: 'blur(6px)' }}
-              transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, x: 16, transition: { duration: 0.18 } }}
+              transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-none absolute left-4 sm:left-12 top-1/3 z-20 max-w-md border border-[rgba(213,201,186,0.18)] border-l-2 border-l-[#8D2338] bg-[#390D19]/80 p-5 sm:p-6"
             >
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#B8B8B8]">
@@ -294,6 +296,7 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
                 text="02. END-TO-END WORKFLOW ARCHITECTURE"
                 as="h3"
                 delayIndex={2}
+                immediate
                 className="mt-2 font-garment text-2xl sm:text-3xl uppercase text-[#F2F0ED]"
               />
               <p className="mt-2 font-sans-body text-xs sm:text-sm leading-relaxed text-[#D5C9BA]">
@@ -307,8 +310,8 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
               key="ch4"
               initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -16, filter: 'blur(6px)' }}
-              transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -12, transition: { duration: 0.18 } }}
+              transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-auto absolute inset-x-4 bottom-12 sm:bottom-16 z-20 mx-auto max-w-2xl text-center bg-[#080808] border border-[rgba(213,201,186,0.2)] p-6"
             >
               <p className="font-mono text-[10px] tracking-[0.22em] text-[#8D2338]">
@@ -319,6 +322,7 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
                 as="h3"
                 delayIndex={3}
                 barAlign="center"
+                immediate
                 className="mt-2 font-garment text-2xl sm:text-3xl uppercase text-[#F2F0ED]"
               />
               <p className="mt-3 font-sans-body text-xs sm:text-sm leading-relaxed text-[#D5C9BA]">

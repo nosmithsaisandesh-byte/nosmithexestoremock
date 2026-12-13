@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 export interface KineticHeadingProps {
   text?: string;
@@ -8,6 +8,7 @@ export interface KineticHeadingProps {
   className?: string;
   delayIndex?: number;
   barAlign?: 'left' | 'center';
+  immediate?: boolean;
 }
 
 const EASE_ARCHITECTURAL = [0.16, 1, 0.3, 1] as const;
@@ -25,13 +26,17 @@ export const KineticHeading: React.FC<KineticHeadingProps> = ({
   className = '',
   delayIndex = 0,
   barAlign = 'left',
+  immediate = false,
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.05 });
   const shouldReduceMotion = Boolean(useReducedMotion());
+  const shouldShow = shouldReduceMotion || immediate || isInView;
   const content = children ?? text;
   const delay = shouldReduceMotion ? 0 : delayIndex * 0.06;
 
   return (
-    <div className="relative inline-block max-w-full overflow-hidden pb-2">
+    <div ref={containerRef} className="relative inline-block max-w-full overflow-hidden pb-2">
       <Tag className={`relative ${className}`}>
         <span className="block overflow-hidden">
           <motion.span
@@ -40,8 +45,11 @@ export const KineticHeading: React.FC<KineticHeadingProps> = ({
                 ? false
                 : { y: '105%', letterSpacing: '0.14em', opacity: 0 }
             }
-            whileInView={{ y: '0%', letterSpacing: '0.02em', opacity: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
+            animate={
+              shouldShow
+                ? { y: '0%', letterSpacing: '0.02em', opacity: 1 }
+                : { y: '105%', letterSpacing: '0.14em', opacity: 0 }
+            }
             transition={{
               duration: shouldReduceMotion ? 0 : 0.65,
               delay,
@@ -54,12 +62,11 @@ export const KineticHeading: React.FC<KineticHeadingProps> = ({
         </span>
 
         {/* Periodic 5s Oxblood / Pure White Specular Light Sweep */}
-        {!shouldReduceMotion && (
+        {!shouldReduceMotion && shouldShow && (
           <motion.span
             aria-hidden="true"
             initial={{ x: '-120%', opacity: 0 }}
-            whileInView={{ x: '130%', opacity: [0, 0.72, 0.72, 0] }}
-            viewport={{ once: true, amount: 0.2 }}
+            animate={{ x: '130%', opacity: [0, 0.72, 0.72, 0] }}
             transition={{
               delay: delay + 0.45,
               duration: 1.25,
@@ -80,8 +87,7 @@ export const KineticHeading: React.FC<KineticHeadingProps> = ({
       <motion.div
         aria-hidden="true"
         initial={shouldReduceMotion ? false : { scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
+        animate={shouldShow ? { scaleX: 1 } : { scaleX: 0 }}
         transition={{
           duration: shouldReduceMotion ? 0 : 0.55,
           delay,
