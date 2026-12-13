@@ -235,7 +235,7 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
               animate={{ opacity: 1, y: 0, skewX: 0, filter: 'blur(0px)' }}
               exit={{ opacity: 0, y: -12, transition: { duration: 0.18 } }}
               transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-none absolute left-4 sm:left-12 bottom-16 sm:bottom-24 z-20 max-w-2xl"
+              className="pointer-events-none absolute left-4 right-4 sm:left-12 sm:right-auto bottom-16 sm:bottom-24 z-20 max-w-3xl"
             >
               <p className="font-mono text-[10px] tracking-[0.24em] text-[#D5C9BA]">
                 CREATOR // NOSMITH SAI SANDESH · HYDERABAD
@@ -246,7 +246,7 @@ export const CreatorScrollSection: React.FC<CreatorScrollSectionProps> = ({
                   as="h2"
                   delayIndex={0}
                   immediate
-                  className="font-syne text-3xl sm:text-5xl lg:text-6xl uppercase leading-[0.95] text-[#F2F0ED]"
+                  className="font-syne text-2xl sm:text-4xl lg:text-5xl uppercase leading-[0.95] text-[#F2F0ED]"
                 />
               </div>
               <p className="mt-3 font-sans-body text-sm sm:text-base leading-relaxed text-[#D5C9BA] bg-[#080808] p-4 border border-[rgba(213,201,186,0.16)] border-l-2 border-l-[#8D2338]">

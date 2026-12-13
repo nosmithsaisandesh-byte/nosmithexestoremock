@@ -36,7 +36,7 @@ export const KineticHeading: React.FC<KineticHeadingProps> = ({
   const delay = shouldReduceMotion ? 0 : delayIndex * 0.06;
 
   return (
-    <div ref={containerRef} className="relative inline-block max-w-full overflow-hidden pb-2">
+    <div ref={containerRef} className="relative inline-block max-w-full overflow-x-visible overflow-y-clip pb-2">
       <Tag className={`relative ${className}`}>
         <span className="block overflow-hidden">
           <motion.span
