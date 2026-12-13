@@ -31,7 +31,7 @@ export const FlyingBagOverlay: React.FC = () => {
                 rotate: [0, -8, 12],
               }}
               transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 left-0 h-32 w-24 overflow-hidden border border-[#E63242] bg-[#0d0d11] shadow-2xl"
+              className="fixed top-0 left-0 h-32 w-24 overflow-hidden border border-[#8D2338] bg-[#0d0d11] shadow-2xl"
             >
               <img src={item.image} alt={item.name} className="h-full w-full object-contain" />
             </motion.div>
@@ -46,9 +46,9 @@ export const FlyingBagOverlay: React.FC = () => {
             initial={{ opacity: 0, y: -16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.96 }}
-            className="fixed top-20 right-4 sm:right-8 z-[115] flex items-center gap-2.5 border border-[#E63242] bg-[#0d0d11]/95 px-4 py-3 font-mono text-[11px] tracking-[0.18em] text-[#F3F1EC] shadow-2xl backdrop-blur-md"
+            className="fixed top-20 right-4 sm:right-8 z-[115] flex items-center gap-2.5 border border-[#8D2338] bg-[#0d0d11]/95 px-4 py-3 font-mono text-[11px] tracking-[0.18em] text-[#F2F0ED] shadow-2xl "
           >
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#E63242] text-[#F3F1EC]">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#8D2338] text-[#F2F0ED]">
               <Check className="h-3 w-3" />
             </span>
             <span>{addedToast}</span>

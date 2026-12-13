@@ -2,38 +2,53 @@
 
 @layer base {
   :root {
-    --bg-void: #080808;
-    --bg-elevated: #111114;
-    --bg-surface: #17171C;
-    --ink-dirty: #F3F1EC;
-    --chrome-silver: #C0C0C5;
-    --crimson-alert: #E63242;
-    --crimson-glow: rgba(230, 50, 66, 0.35);
-    --muted-ash: #77777D;
-    --warm-brass: #D6C9A7;
-    --hairline: rgba(243, 241, 236, 0.12);
+    --bg-obsidian: #080808;       /* Primary background (75-85% surface area) */
+    --bg-burgundy: #390D19;       /* Secondary elevated surfaces & active bands */
+    --accent-oxblood: #8D2338;    /* Signature accent: CTAs, active nav, scan beam, sutures */
+    --accent-oxblood-dim: rgba(141, 35, 56, 0.28);
+    --ink-white: #F2F0ED;         /* Primary high-contrast typography */
+    --ink-bone: #D5C9BA;          /* Secondary editorial typography & captions */
+    --detail-silver: #B8B8B8;     /* Metallic details, hairlines, hardware specs */
+    --hairline-border: rgba(213, 201, 186, 0.14);
+    --hairline-strong: rgba(242, 240, 237, 0.24);
   }
 
   html {
-    background-color: #080808;
-    color: #F3F1EC;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-white);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
-    background-color: #080808;
-    color: #F3F1EC;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-white);
     min-height: 100vh;
   }
 }
 
-/* 5-Font Editorial Typography Roles */
+/* Controlled Editorial Typography Hierarchy */
 .font-display {
   font-family: 'Archivo', sans-serif;
   font-variation-settings: 'wdth' 125, 'wght' 900;
   font-weight: 900;
+}
+
+@keyframes hero-wdth-morph {
+  0%,
+  100% {
+    font-variation-settings: 'wdth' 125, 'wght' 900;
+    letter-spacing: 0.01em;
+  }
+  50% {
+    font-variation-settings: 'wdth' 106, 'wght' 900;
+    letter-spacing: 0.035em;
+  }
+}
+
+.animate-hero-wdth-morph {
+  animation: hero-wdth-morph 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .font-syne {
@@ -56,7 +71,8 @@
   font-family: 'Silkscreen', monospace;
 }
 
-.font-heading {
+.font-heading,
+.font-sans-body {
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
@@ -64,230 +80,76 @@
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Sports-Broadcast Main Wordmark Morph (6s seamless cycle) */
-@keyframes broadcast-wordmark {
-  0%, 100% {
-    font-variation-settings: 'wdth' 108, 'wght' 800;
-    transform: skewX(0deg);
-    letter-spacing: -0.02em;
-  }
-  45%, 55% {
-    font-variation-settings: 'wdth' 125, 'wght' 900;
-    transform: skewX(-6deg);
-    letter-spacing: 0.015em;
-  }
-}
-
-@keyframes broadcast-chrome-sweep {
-  0% {
-    background-position: -120% 50%;
-  }
-  100% {
-    background-position: 220% 50%;
-  }
-}
-
-@keyframes broadcast-exe-glow {
-  0%, 100% {
-    text-shadow: 0 0 12px rgba(230, 50, 66, 0.28);
-  }
-  50% {
-    text-shadow: 0 0 28px rgba(230, 50, 66, 0.72), 0 0 6px rgba(255, 210, 216, 0.45);
-  }
-}
-
-.animate-broadcast-wordmark {
-  animation: broadcast-wordmark 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
+/* Brushed-silver metallic lettering */
 .text-chrome {
   background: linear-gradient(
-    115deg,
-    #d6d6dc 0%,
-    #9a9aa2 22%,
-    #ffffff 36%,
-    #f3f1ec 44%,
-    #888992 58%,
-    #c0c0c5 80%,
-    #f3f1ec 100%
+    112deg,
+    #B8B8B8 0%,
+    #F2F0ED 28%,
+    #FFFFFF 48%,
+    #9C9CA2 68%,
+    #F2F0ED 100%
   );
-  background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: broadcast-chrome-sweep 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-.animate-exe-loop {
-  display: inline-block;
-  animation: broadcast-exe-glow 3.2s ease-in-out infinite;
-}
-
-/* 4.2s Continuous Glitch In-and-Out Loop for Bold Display Headlines */
-@keyframes glitch-main-slice {
-  0%, 76%, 93%, 100% {
-    transform: translate3d(0, 0, 0);
+/* Subtle horizontal oxblood scan beam for Hero Beat 3 & accent underlines */
+@keyframes oxblood-scan-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  15% {
     opacity: 1;
-  }
-  78% {
-    transform: translate3d(-4px, 0, 0);
-    opacity: 0.85;
-  }
-  81% {
-    transform: translate3d(4px, 0, 0);
-    opacity: 0.92;
   }
   85% {
-    transform: translate3d(-8px, 0, 0);
-    opacity: 0.75;
-  }
-  88% {
-    transform: translate3d(10px, 0, 0);
-    opacity: 0.95;
-  }
-  91% {
-    transform: translate3d(-4px, 0, 0);
-    opacity: 1;
-  }
-}
-
-@keyframes glitch-layer-red {
-  0%, 76%, 93%, 100% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0);
-    clip-path: inset(0 0 0 0);
-  }
-  77% {
-    opacity: 0.85;
-    transform: translate3d(-6px, 0, 0);
-    clip-path: inset(12% 0 58% 0);
-  }
-  80% {
-    opacity: 0.35;
-    transform: translate3d(6px, 0, 0);
-    clip-path: inset(46% 0 26% 0);
-  }
-  84% {
     opacity: 0.9;
-    transform: translate3d(-8px, 0, 0);
-    clip-path: inset(28% 0 42% 0);
   }
-  88% {
-    opacity: 0.75;
-    transform: translate3d(10px, 0, 0);
-    clip-path: inset(64% 0 12% 0);
-  }
-  91% {
-    opacity: 0.45;
-    transform: translate3d(-4px, 0, 0);
-    clip-path: inset(49% 0 48% 0);
-  }
-}
-
-@keyframes glitch-layer-chrome {
-  0%, 76%, 93%, 100% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0);
-    clip-path: inset(0 0 0 0);
-  }
-  78% {
-    opacity: 0.8;
-    transform: translate3d(6px, 0, 0);
-    clip-path: inset(56% 0 14% 0);
-  }
-  82% {
-    opacity: 0.35;
-    transform: translate3d(-6px, 0, 0);
-    clip-path: inset(18% 0 54% 0);
-  }
-  86% {
-    opacity: 0.85;
-    transform: translate3d(8px, 0, 0);
-    clip-path: inset(38% 0 32% 0);
-  }
-  90% {
-    opacity: 0.7;
-    transform: translate3d(-5px, 0, 0);
-    clip-path: inset(8% 0 68% 0);
-  }
-}
-
-@keyframes glitch-scanline-flash {
-  0%, 84%, 93%, 100% {
+  100% {
+    transform: translate3d(220%, 0, 0);
     opacity: 0;
   }
-  86%, 90% {
-    opacity: 0.95;
-  }
 }
 
-.glitch-loop-heading {
+.animate-oxblood-beam {
+  animation: oxblood-scan-sweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Crisp sharp architectural heading with subtle hairline anchor */
+.editorial-display-heading {
   position: relative;
   display: inline-block;
-  animation: glitch-main-slice 4.2s steps(2) infinite;
-  animation-delay: var(--glitch-delay, 0s);
-  will-change: transform, opacity;
+  color: var(--ink-white);
 }
 
-.glitch-loop-heading::before,
-.glitch-loop-heading::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.glitch-loop-heading::before {
-  color: #E63242;
-  animation: glitch-layer-red 4.2s steps(2) infinite;
-  animation-delay: var(--glitch-delay, 0s);
-}
-
-.glitch-loop-heading::after {
-  color: #C0C0C5;
-  animation: glitch-layer-chrome 4.2s steps(2) infinite;
-  animation-delay: var(--glitch-delay, 0s);
-}
-
-.glitch-scanline-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: #E63242;
-  pointer-events: none;
-  opacity: 0;
-  animation: glitch-scanline-flash 4.2s steps(2) infinite;
-  animation-delay: var(--glitch-delay, 0s);
-}
-
-/* Chamfered cyber-HUD polygon cuts */
+/* Architectural geometric cuts (sharp 0-2px discipline) */
 .clip-chamfer {
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
 }
 
 .clip-chamfer-sm {
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
 }
 
-/* Diagonal white hatch strip */
+/* Diagonal hatch textures */
 .bg-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(243, 241, 236, 0.72),
-    rgba(243, 241, 236, 0.72) 2px,
-    transparent 2px,
+    rgba(213, 201, 186, 0.28),
+    rgba(213, 201, 186, 0.28) 1px,
+    transparent 1px,
     transparent 7px
   );
 }
 
-.bg-hatch-red {
+.bg-hatch-red,
+.bg-hatch-oxblood {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(230, 50, 66, 0.45),
-    rgba(230, 50, 66, 0.45) 1.5px,
+    rgba(141, 35, 56, 0.65),
+    rgba(141, 35, 56, 0.65) 1.5px,
     transparent 1.5px,
     transparent 7px
   );
@@ -296,60 +158,31 @@
 .bg-crt {
   background-image: repeating-linear-gradient(
     0deg,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 1px,
+    rgba(242, 240, 237, 0.025) 0px,
+    rgba(242, 240, 237, 0.025) 1px,
     transparent 1px,
     transparent 3px
   );
 }
 
-/* Horizontal 6-slice glitch snap on hero wordmark */
-@keyframes slice-glitch {
-  0% {
-    transform: translate3d(-12px, 0, 0);
-    filter: drop-shadow(4px 0 #E63242);
-  }
-  30% {
-    transform: translate3d(9px, 0, 0);
-    filter: drop-shadow(-4px 0 #F3F1EC);
-  }
-  65% {
-    transform: translate3d(-4px, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-    filter: none;
-  }
-}
-
-.animate-glitch-snap {
-  animation: slice-glitch 0.36s steps(5) forwards;
-}
-
-/* Custom scrollbar */
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: var(--bg-obsidian);
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272c;
+  background: rgba(213, 201, 186, 0.2);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #E63242;
+  background: var(--accent-oxblood);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-glitch-snap,
-  .animate-broadcast-wordmark,
-  .text-chrome,
-  .animate-exe-loop,
-  .glitch-loop-heading,
-  .glitch-loop-heading::before,
-  .glitch-loop-heading::after,
-  .glitch-scanline-bar {
+  .animate-oxblood-beam,
+  .animate-hero-wdth-morph {
     animation: none !important;
   }
   html {

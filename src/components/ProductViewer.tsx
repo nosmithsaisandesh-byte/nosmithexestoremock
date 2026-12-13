@@ -26,16 +26,16 @@ export const ProductViewer: React.FC<ProductViewerProps> = ({ angles, productNam
   return (
     <div className="flex flex-col gap-3">
       {/* Main Interactive Frame */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#24242c] bg-[#111114]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden border border-[rgba(213,201,186,0.18)] bg-[#0c0c10]">
         <AnimatePresence mode="wait">
           <motion.img
             key={activeAngle.src + safeIndex}
             src={activeAngle.src}
             alt={`${productName} — ${activeAngle.label}`}
-            initial={{ opacity: 0, scale: 1.03 }}
+            initial={{ opacity: 0, scale: 1.02 }}
             animate={{ opacity: 1, scale: zoomed ? 1.45 : 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.28 }}
             onClick={() => setZoomed((z) => !z)}
             className={`h-full w-full object-cover transition-transform duration-300 ${
               zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
@@ -44,10 +44,10 @@ export const ProductViewer: React.FC<ProductViewerProps> = ({ angles, productNam
         </AnimatePresence>
 
         {/* Angle telemetry tag */}
-        <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 border border-white/15 bg-[#080808]/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.22em] text-[#F3F1EC] backdrop-blur-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#E63242]" />
+        <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 border border-[rgba(213,201,186,0.2)] bg-[#080808] px-3 py-1.5 font-mono text-[10px] tracking-[0.22em] text-[#F2F0ED]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#8D2338]" />
           <span>{activeAngle.label.toUpperCase()}</span>
-          <span className="text-[#77777D]">
+          <span className="text-[#B8B8B8]">
             {String(safeIndex + 1).padStart(2, '0')}/{String(angles.length).padStart(2, '0')}
           </span>
         </div>
@@ -57,7 +57,7 @@ export const ProductViewer: React.FC<ProductViewerProps> = ({ angles, productNam
           type="button"
           onClick={() => setZoomed((z) => !z)}
           aria-label={zoomed ? 'Reset zoom' : 'Zoom garment detail'}
-          className="absolute top-4 right-4 border border-white/15 bg-[#080808]/85 p-2 text-[#C0C0C5] hover:border-[#E63242] hover:text-[#F3F1EC] cursor-pointer"
+          className="absolute top-4 right-4 border border-[rgba(213,201,186,0.2)] bg-[#080808] p-2 text-[#B8B8B8] hover:border-[#8D2338] hover:text-[#F2F0ED] cursor-pointer"
         >
           <Expand className="h-4 w-4" />
         </button>
@@ -69,7 +69,7 @@ export const ProductViewer: React.FC<ProductViewerProps> = ({ angles, productNam
               type="button"
               onClick={handlePrev}
               aria-label="Previous garment angle"
-              className="absolute left-3 top-1/2 -translate-y-1/2 border border-white/15 bg-[#080808]/80 p-2 text-[#F3F1EC] hover:border-[#E63242] cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 border border-[rgba(213,201,186,0.2)] bg-[#080808] p-2 text-[#F2F0ED] hover:border-[#8D2338] cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -77,7 +77,7 @@ export const ProductViewer: React.FC<ProductViewerProps> = ({ angles, productNam
               type="button"
               onClick={handleNext}
               aria-label="Next garment angle"
-              className="absolute right-3 top-1/2 -translate-y-1/2 border border-white/15 bg-[#080808]/80 p-2 text-[#F3F1EC] hover:border-[#E63242] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 border border-[rgba(213,201,186,0.2)] bg-[#080808] p-2 text-[#F2F0ED] hover:border-[#8D2338] cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -97,8 +97,8 @@ export const ProductViewer: React.FC<ProductViewerProps> = ({ angles, productNam
             }}
             className={`group relative aspect-[3/4] overflow-hidden border transition-all cursor-pointer ${
               idx === safeIndex
-                ? 'border-[#E63242] ring-1 ring-[#E63242]'
-                : 'border-[#222229] opacity-65 hover:opacity-100'
+                ? 'border-[#8D2338] ring-1 ring-[#8D2338]'
+                : 'border-[rgba(213,201,186,0.16)] opacity-65 hover:opacity-100'
             }`}
           >
             <img
@@ -106,7 +106,7 @@ export const ProductViewer: React.FC<ProductViewerProps> = ({ angles, productNam
               alt={angle.label}
               className="h-full w-full object-cover"
             />
-            <span className="absolute inset-x-0 bottom-0 bg-black/80 px-1 py-0.5 font-mono text-[8px] tracking-wider text-[#F3F1EC] truncate">
+            <span className="absolute inset-x-0 bottom-0 bg-[#080808]/90 px-1 py-0.5 font-mono text-[8px] tracking-wider text-[#F2F0ED] truncate">
               {angle.viewType.toUpperCase()}
             </span>
           </button>

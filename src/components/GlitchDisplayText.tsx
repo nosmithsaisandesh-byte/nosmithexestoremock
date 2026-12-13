@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface GlitchDisplayTextProps {
   text: string;
@@ -7,22 +8,32 @@ interface GlitchDisplayTextProps {
   delayIndex?: number;
 }
 
+/**
+ * Controlled architectural display heading with smooth masked rise on viewport entry.
+ */
 export const GlitchDisplayText: React.FC<GlitchDisplayTextProps> = ({
   text,
   as: Tag = 'h2',
   className = '',
   delayIndex = 0,
 }) => {
-  const delaySec = `${(delayIndex * 0.6).toFixed(1)}s`;
+  const shouldReduceMotion = Boolean(useReducedMotion());
 
   return (
-    <Tag
-      data-text={text}
-      style={{ '--glitch-delay': delaySec } as React.CSSProperties}
-      className={`glitch-loop-heading ${className}`}
-    >
-      {text}
-      <span aria-hidden="true" className="glitch-scanline-bar" />
+    <Tag className={`editorial-display-heading ${className}`}>
+      <motion.span
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.52,
+          delay: shouldReduceMotion ? 0 : delayIndex * 0.06,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className="inline-block"
+      >
+        {text}
+      </motion.span>
     </Tag>
   );
 };

@@ -295,10 +295,10 @@ export const TryOn: React.FC = () => {
     const pad = Math.max(16, Math.round(canvas.width * 0.025));
     ctx.fillStyle = 'rgba(8, 8, 8, 0.82)';
     ctx.fillRect(pad, canvas.height - pad - 34, 240, 34);
-    ctx.strokeStyle = '#E63242';
+    ctx.strokeStyle = '#8D2338';
     ctx.lineWidth = 2;
     ctx.strokeRect(pad, canvas.height - pad - 34, 240, 34);
-    ctx.fillStyle = '#F3F1EC';
+    ctx.fillStyle = '#F2F0ED';
     ctx.font = 'bold 14px monospace';
     ctx.fillText('NOSMITH.EXE // DROP_001', pad + 14, canvas.height - pad - 12);
 
@@ -341,13 +341,13 @@ export const TryOn: React.FC = () => {
   }, [isDraggingSplit, updateSplitFromClientX]);
 
   return (
-    <div className="min-h-screen bg-[#080808] pt-24 pb-16 text-[#F3F1EC]">
+    <div className="min-h-screen bg-[#080808] pt-24 pb-16 text-[#F2F0ED]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Chamber Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1d1d24] pb-5">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.28em] text-[#E63242]">
-              SECTOR: ABYSS_01 // GEMINI 2.5 FLASH + MEDIAPIPE 16×16 MESH WARPER [BETA]
+            <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
+              DROP_001 // GEMINI 2.5 FLASH + MEDIAPIPE 16×16 MESH WARPER [BETA]
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-3">
               <GlitchDisplayText
@@ -356,18 +356,18 @@ export const TryOn: React.FC = () => {
                 delayIndex={0}
                 className="font-syne text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight"
               />
-              <span className="border border-[#E63242] bg-[#E63242]/15 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.2em] text-[#E63242]">
+              <span className="border border-[#8D2338] bg-[#8D2338]/15 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.2em] text-[#8D2338]">
                 BETA
               </span>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.18em]">
-            <span className="border border-[#262630] bg-[#111114] px-3 py-1.5 text-[#D6C9A7]">
+            <span className="border border-[#262630] bg-[#0c0c10] px-3 py-1.5 text-[#D5C9BA]">
               MULTI-SLOT: UPPER + LOWER + HEADWEAR
             </span>
             <Link
               to="/shop"
-              className="border border-[#262630] bg-[#111114] px-3 py-1.5 text-[#C0C0C5] hover:border-[#E63242]"
+              className="border border-[#262630] bg-[#0c0c10] px-3 py-1.5 text-[#B8B8B8] hover:border-[#8D2338]"
             >
               CATALOG (12) →
             </Link>
@@ -377,12 +377,12 @@ export const TryOn: React.FC = () => {
         {/* 3-Column Cyber-Fitting Workspace */}
         <div className="flex flex-col lg:flex-row gap-6 items-start">
           {/* LEFT COLUMN: DROP_001 GARMENT RACK (330px) */}
-          <aside className="w-full lg:w-[330px] shrink-0 border border-[#202028] bg-[#111114] p-4 space-y-4">
+          <aside className="w-full lg:w-[330px] shrink-0 border border-[#202028] bg-[#0c0c10] p-4 space-y-4">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-              <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#F3F1EC]">
+              <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#F2F0ED]">
                 DROP_001 RACK
               </span>
-              <span className="font-pixel text-[11px] text-[#E63242]">12 SKUS</span>
+              <span className="font-pixel text-[11px] text-[#8D2338]">12 SKUS</span>
             </div>
 
             {/* Rack Filter Pills */}
@@ -401,8 +401,8 @@ export const TryOn: React.FC = () => {
                   onClick={() => setRackFilter(f.id)}
                   className={`border px-2.5 py-1 font-mono text-[9px] tracking-[0.14em] cursor-pointer transition-colors ${
                     rackFilter === f.id
-                      ? 'border-[#E63242] bg-[#E63242] text-[#F3F1EC] font-bold'
-                      : 'border-[#272731] bg-[#080808] text-[#C0C0C5] hover:border-[#C0C0C5]'
+                      ? 'border-[#8D2338] bg-[#8D2338] text-[#F2F0ED] font-bold'
+                      : 'border-[#272731] bg-[#080808] text-[#B8B8B8] hover:border-[#B8B8B8]'
                   }`}
                 >
                   {f.label}
@@ -429,7 +429,7 @@ export const TryOn: React.FC = () => {
                     onClick={() => setFitPreference(fp.id)}
                     className={`border py-1.5 font-mono text-[9px] tracking-wider cursor-pointer ${
                       fitPreference === fp.id
-                        ? 'border-[#E63242] bg-[#E63242]/20 text-[#F3F1EC] font-bold'
+                        ? 'border-[#8D2338] bg-[#8D2338]/20 text-[#F2F0ED] font-bold'
                         : 'border-[#25252e] bg-[#080808] text-[#9a9aa2]'
                     }`}
                   >
@@ -449,22 +449,22 @@ export const TryOn: React.FC = () => {
                     key={item.id}
                     className={`flex items-center gap-3 border p-2.5 transition-colors ${
                       isEquipped
-                        ? 'border-[#E63242] bg-[#181820]'
+                        ? 'border-[#8D2338] bg-[#181820]'
                         : 'border-[#22222a] bg-[#0a0a0e] hover:border-[#3c3c48]'
                     }`}
                   >
                     <img
                       src={item.primaryImage}
                       alt={item.name}
-                      className="h-16 w-12 shrink-0 object-contain bg-[#111114] p-1"
+                      className="h-16 w-12 shrink-0 object-contain bg-[#0c0c10] p-1"
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-garment text-sm uppercase truncate text-[#F3F1EC]">
+                        <span className="font-garment text-sm uppercase truncate text-[#F2F0ED]">
                           {item.name}
                         </span>
                         {isEquipped && (
-                          <span className="bg-[#E63242] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#F3F1EC]">
+                          <span className="bg-[#8D2338] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#F2F0ED]">
                             EQUIPPED
                           </span>
                         )}
@@ -483,8 +483,8 @@ export const TryOn: React.FC = () => {
                           }
                           className={`flex-1 py-1 font-mono text-[9px] tracking-[0.14em] cursor-pointer ${
                             isEquipped
-                              ? 'border border-[#E63242] text-[#E63242] hover:bg-[#E63242] hover:text-[#F3F1EC]'
-                              : 'bg-[#1a1a22] text-[#F3F1EC] hover:bg-[#E63242]'
+                              ? 'border border-[#8D2338] text-[#8D2338] hover:bg-[#8D2338] hover:text-[#F2F0ED]'
+                              : 'bg-[#1a1a22] text-[#F2F0ED] hover:bg-[#8D2338]'
                           }`}
                         >
                           {isEquipped ? 'CLEAR SLOT' : 'EQUIP'}
@@ -498,7 +498,7 @@ export const TryOn: React.FC = () => {
                               [slot]: e.target.value as Size,
                             }))
                           }
-                          className="border border-[#2b2b34] bg-[#080808] px-1.5 py-1 font-mono text-[9px] text-[#D6C9A7]"
+                          className="border border-[#2b2b34] bg-[#080808] px-1.5 py-1 font-mono text-[9px] text-[#D5C9BA]"
                         >
                           {item.sizes.map((sz) => (
                             <option key={sz} value={sz}>
@@ -517,7 +517,7 @@ export const TryOn: React.FC = () => {
           {/* CENTER STAGE: MODEL PRESETS, LASER SCAN & 16x16 BEFORE/AFTER COMPARATOR */}
           <main ref={stageRef} className="w-full flex-1 space-y-4">
             {/* Sample Model Presets + Reset */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border border-[#202028] bg-[#111114] p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border border-[#202028] bg-[#0c0c10] p-3">
               <div className="flex flex-wrap items-center gap-2">
                 {MODEL_PRESETS.map((m) => (
                   <button
@@ -526,8 +526,8 @@ export const TryOn: React.FC = () => {
                     onClick={() => handleLoadPreset(m.id, m.src)}
                     className={`border px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] transition-colors cursor-pointer ${
                       activePresetId === m.id
-                        ? 'border-[#E63242] bg-[#E63242]/15 text-[#F3F1EC]'
-                        : 'border-[#2b2b34] bg-[#080808] text-[#D6C9A7] hover:border-[#E63242]'
+                        ? 'border-[#8D2338] bg-[#8D2338]/15 text-[#F2F0ED]'
+                        : 'border-[#2b2b34] bg-[#080808] text-[#D5C9BA] hover:border-[#8D2338]'
                     }`}
                   >
                     {m.label}
@@ -538,7 +538,7 @@ export const TryOn: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSliders(DEFAULT_MICRO_TUNE)}
-                  className="inline-flex items-center gap-1 border border-[#2b2b34] bg-[#080808] px-2.5 py-1.5 font-mono text-[10px] text-[#C0C0C5] hover:border-[#E63242] cursor-pointer"
+                  className="inline-flex items-center gap-1 border border-[#2b2b34] bg-[#080808] px-2.5 py-1.5 font-mono text-[10px] text-[#B8B8B8] hover:border-[#8D2338] cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3" />
                   RESET TUNE
@@ -556,15 +556,15 @@ export const TryOn: React.FC = () => {
                   equippedList.map(({ slot, product }, idx) => (
                     <span
                       key={slot}
-                      className="inline-flex items-center gap-1.5 border border-[#E63242]/50 bg-[#E63242]/10 px-2 py-0.5 text-[#F3F1EC]"
+                      className="inline-flex items-center gap-1.5 border border-[#8D2338]/50 bg-[#8D2338]/10 px-2 py-0.5 text-[#F2F0ED]"
                     >
-                      {idx > 0 && <span className="text-[#E63242]">+</span>}
+                      {idx > 0 && <span className="text-[#8D2338]">+</span>}
                       {product.name} ({slotSizes[slot]})
                     </span>
                   ))
                 )}
               </div>
-              <span className="font-mono text-[10px] tracking-[0.16em] text-[#D6C9A7]">
+              <span className="font-mono text-[10px] tracking-[0.16em] text-[#D5C9BA]">
                 {subject ? subject.engineLabel : 'CALIBRATING SUBJECT...'}
               </span>
             </div>
@@ -596,11 +596,11 @@ export const TryOn: React.FC = () => {
                   onClick={() => fileInputRef.current?.click()}
                   className="flex flex-col items-center justify-center gap-4 p-10 text-center cursor-pointer group"
                 >
-                  <div className="flex h-16 w-16 items-center justify-center border border-[#E63242]/60 bg-[#111114] group-hover:bg-[#E63242] transition-colors">
-                    <Upload className="h-6 w-6 text-[#E63242] group-hover:text-[#F3F1EC]" />
+                  <div className="flex h-16 w-16 items-center justify-center border border-[#8D2338]/60 bg-[#0c0c10] group-hover:bg-[#8D2338] transition-colors">
+                    <Upload className="h-6 w-6 text-[#8D2338] group-hover:text-[#F2F0ED]" />
                   </div>
                   <div>
-                    <p className="font-garment text-xl uppercase tracking-wide text-[#F3F1EC]">
+                    <p className="font-garment text-xl uppercase tracking-wide text-[#F2F0ED]">
                       UPLOAD FULL-BODY PHOTO
                     </p>
                     <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-[#77777D]">
@@ -638,20 +638,20 @@ export const TryOn: React.FC = () => {
                   </div>
 
                   {/* Labels */}
-                  <span className="pointer-events-none absolute top-3 left-3 bg-black/80 px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] text-[#C0C0C5] border border-white/10">
+                  <span className="pointer-events-none absolute top-3 left-3 bg-black/80 px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] text-[#B8B8B8] border border-white/10">
                     BEFORE // ORIGINAL
                   </span>
-                  <span className="pointer-events-none absolute top-3 right-3 bg-[#E63242] px-2.5 py-1 font-mono text-[9px] font-bold tracking-[0.2em] text-[#F3F1EC]">
+                  <span className="pointer-events-none absolute top-3 right-3 bg-[#8D2338] px-2.5 py-1 font-mono text-[9px] font-bold tracking-[0.2em] text-[#F2F0ED]">
                     AFTER // 16×16 MESH FIT
                   </span>
 
                   {/* Draggable Crimson Divider Line & Handle */}
                   <div
-                    className="pointer-events-none absolute top-0 bottom-0 w-[2px] bg-[#E63242] shadow-[0_0_16px_rgba(230,50,66,0.85)]"
+                    className="pointer-events-none absolute top-0 bottom-0 w-[2px] bg-[#8D2338] shadow-[0_0_14px_rgba(141,35,56,0.75)]"
                     style={{ left: `${splitPct}%` }}
                   >
-                    <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#E63242] bg-[#080808] text-[#F3F1EC] shadow-xl">
-                      <ArrowLeftRight className="h-4 w-4 text-[#E63242]" />
+                    <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#8D2338] bg-[#080808] text-[#F2F0ED] shadow-xl">
+                      <ArrowLeftRight className="h-4 w-4 text-[#8D2338]" />
                     </div>
                   </div>
                 </div>
@@ -668,15 +668,15 @@ export const TryOn: React.FC = () => {
 
               {/* Animated Crimson Laser Body-Scan Sweep (900ms) */}
               {scanning && (
-                <div className="absolute inset-0 z-30 bg-black/55 backdrop-blur-[2px] flex flex-col items-center justify-center">
+                <div className="absolute inset-0 z-30 bg-black/70 flex flex-col items-center justify-center">
                   <motion.div
                     animate={{ top: ['6%', '92%', '6%'] }}
                     transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
-                    className="absolute inset-x-0 h-[3px] bg-[#E63242] shadow-[0_0_24px_#E63242]"
+                    className="absolute inset-x-0 h-[3px] bg-[#8D2338] shadow-[0_0_24px_#8D2338]"
                   />
-                  <div className="border border-[#E63242] bg-[#080808]/95 px-6 py-4 text-center space-y-2">
-                    <ScanLine className="mx-auto h-6 w-6 text-[#E63242] animate-pulse" />
-                    <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#F3F1EC]">
+                  <div className="border border-[#8D2338] bg-[#080808]/95 px-6 py-4 text-center space-y-2">
+                    <ScanLine className="mx-auto h-6 w-6 text-[#8D2338] animate-pulse" />
+                    <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#F2F0ED]">
                       {SCAN_MESSAGES[scanStep]}
                     </p>
                   </div>
@@ -685,10 +685,10 @@ export const TryOn: React.FC = () => {
             </div>
 
             {/* Pass 5: Real-Time Manual Micro-Tune Sliders (60fps) */}
-            <div className="border border-[#202028] bg-[#111114] p-4 space-y-3">
+            <div className="border border-[#202028] bg-[#0c0c10] p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-[#D6C9A7]">
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#E63242]" />
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-[#D5C9BA]">
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#8D2338]" />
                   MICRO-TUNE MESH CALIBRATION (60FPS)
                 </span>
                 <span className="font-mono text-[10px] text-[#77777D]">
@@ -698,9 +698,9 @@ export const TryOn: React.FC = () => {
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 font-mono text-[10px]">
                 <label className="space-y-1.5">
-                  <div className="flex justify-between text-[#C0C0C5]">
+                  <div className="flex justify-between text-[#B8B8B8]">
                     <span>FIT SCALE</span>
-                    <span className="text-[#E63242]">{sliders.fitScale.toFixed(2)}×</span>
+                    <span className="text-[#8D2338]">{sliders.fitScale.toFixed(2)}×</span>
                   </div>
                   <input
                     type="range"
@@ -711,14 +711,14 @@ export const TryOn: React.FC = () => {
                     onChange={(e) =>
                       setSliders((p) => ({ ...p, fitScale: Number(e.target.value) }))
                     }
-                    className="w-full accent-[#E63242] cursor-pointer"
+                    className="w-full accent-[#8D2338] cursor-pointer"
                   />
                 </label>
 
                 <label className="space-y-1.5">
-                  <div className="flex justify-between text-[#C0C0C5]">
+                  <div className="flex justify-between text-[#B8B8B8]">
                     <span>VERT DROP</span>
-                    <span className="text-[#E63242]">{sliders.verticalDrop}px</span>
+                    <span className="text-[#8D2338]">{sliders.verticalDrop}px</span>
                   </div>
                   <input
                     type="range"
@@ -729,14 +729,14 @@ export const TryOn: React.FC = () => {
                     onChange={(e) =>
                       setSliders((p) => ({ ...p, verticalDrop: Number(e.target.value) }))
                     }
-                    className="w-full accent-[#E63242] cursor-pointer"
+                    className="w-full accent-[#8D2338] cursor-pointer"
                   />
                 </label>
 
                 <label className="space-y-1.5">
-                  <div className="flex justify-between text-[#C0C0C5]">
+                  <div className="flex justify-between text-[#B8B8B8]">
                     <span>HORIZ SHIFT</span>
-                    <span className="text-[#E63242]">{sliders.horizontalShift}px</span>
+                    <span className="text-[#8D2338]">{sliders.horizontalShift}px</span>
                   </div>
                   <input
                     type="range"
@@ -747,14 +747,14 @@ export const TryOn: React.FC = () => {
                     onChange={(e) =>
                       setSliders((p) => ({ ...p, horizontalShift: Number(e.target.value) }))
                     }
-                    className="w-full accent-[#E63242] cursor-pointer"
+                    className="w-full accent-[#8D2338] cursor-pointer"
                   />
                 </label>
 
                 <label className="space-y-1.5">
-                  <div className="flex justify-between text-[#C0C0C5]">
+                  <div className="flex justify-between text-[#B8B8B8]">
                     <span>TILT</span>
-                    <span className="text-[#E63242]">{sliders.shoulderTilt}°</span>
+                    <span className="text-[#8D2338]">{sliders.shoulderTilt}°</span>
                   </div>
                   <input
                     type="range"
@@ -765,14 +765,14 @@ export const TryOn: React.FC = () => {
                     onChange={(e) =>
                       setSliders((p) => ({ ...p, shoulderTilt: Number(e.target.value) }))
                     }
-                    className="w-full accent-[#E63242] cursor-pointer"
+                    className="w-full accent-[#8D2338] cursor-pointer"
                   />
                 </label>
 
                 <label className="space-y-1.5">
-                  <div className="flex justify-between text-[#C0C0C5]">
+                  <div className="flex justify-between text-[#B8B8B8]">
                     <span>SHADOW</span>
-                    <span className="text-[#E63242]">{Math.round(sliders.shadowDepth * 100)}%</span>
+                    <span className="text-[#8D2338]">{Math.round(sliders.shadowDepth * 100)}%</span>
                   </div>
                   <input
                     type="range"
@@ -783,7 +783,7 @@ export const TryOn: React.FC = () => {
                     onChange={(e) =>
                       setSliders((p) => ({ ...p, shadowDepth: Number(e.target.value) }))
                     }
-                    className="w-full accent-[#E63242] cursor-pointer"
+                    className="w-full accent-[#8D2338] cursor-pointer"
                   />
                 </label>
               </div>
@@ -795,7 +795,7 @@ export const TryOn: React.FC = () => {
                 type="button"
                 disabled={scanning || !personPhoto}
                 onClick={handleFitOutfitOnModel}
-                className="flex-1 inline-flex items-center justify-center gap-2.5 bg-[#E63242] py-4 px-6 font-mono text-xs font-bold tracking-[0.2em] text-[#F3F1EC] hover:bg-[#c82332] disabled:opacity-50 transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2.5 bg-[#8D2338] py-4 px-6 font-mono text-xs font-bold tracking-[0.2em] text-[#F2F0ED] hover:bg-[#390D19] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 <Sparkles className="h-4 w-4" />
                 {scanning ? 'SCANNING ANATOMY...' : 'FIT OUTFIT ON MODEL'}
@@ -804,7 +804,7 @@ export const TryOn: React.FC = () => {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center justify-center gap-2 border border-[#2b2b34] bg-[#111114] px-5 py-4 font-mono text-xs tracking-[0.16em] text-[#C0C0C5] hover:border-[#E63242] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 border border-[#2b2b34] bg-[#0c0c10] px-5 py-4 font-mono text-xs tracking-[0.16em] text-[#B8B8B8] hover:border-[#8D2338] cursor-pointer"
               >
                 <Upload className="h-4 w-4" />
                 UPLOAD PHOTO
@@ -814,7 +814,7 @@ export const TryOn: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleDownloadFit}
-                  className="inline-flex items-center justify-center gap-2 border border-[#D6C9A7]/50 bg-[#111114] px-5 py-4 font-mono text-xs tracking-[0.16em] text-[#D6C9A7] hover:border-[#E63242] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 border border-[#D5C9BA]/50 bg-[#0c0c10] px-5 py-4 font-mono text-xs tracking-[0.16em] text-[#D5C9BA] hover:border-[#8D2338] cursor-pointer"
                 >
                   <Download className="h-4 w-4" />
                   DOWNLOAD FIT PNG
@@ -824,12 +824,12 @@ export const TryOn: React.FC = () => {
           </main>
 
           {/* RIGHT COLUMN: OUTFIT TELEMETRY & INSTANT BAG CHECKOUT (300px) */}
-          <aside className="w-full lg:w-[300px] shrink-0 border border-[#202028] bg-[#111114] p-5 space-y-5">
+          <aside className="w-full lg:w-[300px] shrink-0 border border-[#202028] bg-[#0c0c10] p-5 space-y-5">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-              <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#F3F1EC]">
+              <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#F2F0ED]">
                 OUTFIT TELEMETRY
               </span>
-              <span className="font-pixel text-xs text-[#E63242]">
+              <span className="font-pixel text-xs text-[#8D2338]">
                 {animaFitRating > 0 ? `${animaFitRating}%` : '--'}
               </span>
             </div>
@@ -851,7 +851,7 @@ export const TryOn: React.FC = () => {
                             : 'SLOT C // HEADWEAR'}
                       </p>
                       {p ? (
-                        <p className="mt-1 font-garment text-sm text-[#F3F1EC] truncate">
+                        <p className="mt-1 font-garment text-sm text-[#F2F0ED] truncate">
                           {p.name} ({slotSizes[slot]}) · {formatINR(p.priceInr)}
                         </p>
                       ) : (
@@ -863,7 +863,7 @@ export const TryOn: React.FC = () => {
                         type="button"
                         onClick={() => setEquipped((prev) => ({ ...prev, [slot]: null }))}
                         aria-label={`Remove ${p.name}`}
-                        className="text-[#77777D] hover:text-[#E63242] p-1 cursor-pointer"
+                        className="text-[#77777D] hover:text-[#8D2338] p-1 cursor-pointer"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -876,13 +876,13 @@ export const TryOn: React.FC = () => {
             <div className="space-y-2 border-t border-white/[0.08] pt-4 font-mono text-xs">
               <div className="flex justify-between text-[#77777D]">
                 <span>FIT PROFILE</span>
-                <span className="text-[#D6C9A7]">{fitPreference}</span>
+                <span className="text-[#D5C9BA]">{fitPreference}</span>
               </div>
               <div className="flex justify-between text-[#77777D]">
-                <span>ANIMA_FIT_RATING</span>
-                <span className="text-[#E63242]">{animaFitRating}%</span>
+                <span>SILHOUETTE_FIT_RATING</span>
+                <span className="text-[#8D2338]">{animaFitRating}%</span>
               </div>
-              <div className="flex justify-between border-t border-white/[0.08] pt-3 text-base font-bold text-[#F3F1EC]">
+              <div className="flex justify-between border-t border-white/[0.08] pt-3 text-base font-bold text-[#F2F0ED]">
                 <span>OUTFIT TOTAL</span>
                 <span>{formatINR(combinedInr)}</span>
               </div>
@@ -894,8 +894,8 @@ export const TryOn: React.FC = () => {
               onClick={handleAddOutfitToBag}
               className={`flex w-full items-center justify-center gap-2 py-3.5 font-mono text-[11px] font-bold tracking-[0.18em] transition-colors cursor-pointer disabled:opacity-40 ${
                 addedOutfit
-                  ? 'bg-[#D6C9A7] text-[#080808]'
-                  : 'bg-[#E63242] text-[#F3F1EC] hover:bg-[#c82332]'
+                  ? 'bg-[#D5C9BA] text-[#080808]'
+                  : 'bg-[#8D2338] text-[#F2F0ED] hover:bg-[#390D19]'
               }`}
             >
               {addedOutfit ? (
@@ -913,7 +913,7 @@ export const TryOn: React.FC = () => {
 
             <Link
               to="/checkout"
-              className="flex w-full items-center justify-center gap-2 border border-[#2b2b34] bg-[#080808] py-3 font-mono text-[10px] tracking-[0.2em] text-[#C0C0C5] hover:border-[#E63242] hover:text-[#F3F1EC]"
+              className="flex w-full items-center justify-center gap-2 border border-[#2b2b34] bg-[#080808] py-3 font-mono text-[10px] tracking-[0.2em] text-[#B8B8B8] hover:border-[#8D2338] hover:text-[#F2F0ED]"
             >
               PROCEED TO CHECKOUT <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -922,7 +922,7 @@ export const TryOn: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setEquipped({ upper: null, lower: null, headwear: null })}
-                className="flex w-full items-center justify-center gap-1.5 font-mono text-[10px] text-[#77777D] hover:text-[#E63242] cursor-pointer"
+                className="flex w-full items-center justify-center gap-1.5 font-mono text-[10px] text-[#77777D] hover:text-[#8D2338] cursor-pointer"
               >
                 <Trash2 className="h-3 w-3" /> CLEAR ALL SLOTS
               </button>

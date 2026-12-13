@@ -118,8 +118,8 @@ const ProductDetailsInner: React.FC<{ product: Product; products: Product[] }> =
     <div className="min-h-screen bg-[#080808] pt-24 pb-20 text-[#F3F1EC]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb + Gallery / 3D Toggle */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#1d1d24] pb-4 font-mono text-[11px] tracking-[0.2em] text-[#77777D]">
-          <Link to="/shop" className="inline-flex items-center gap-2 hover:text-[#F3F1EC]">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(213,201,186,0.14)] pb-4 font-mono text-[11px] tracking-[0.2em] text-[#B8B8B8]">
+          <Link to="/shop" className="inline-flex items-center gap-2 hover:text-[#F2F0ED]">
             <ArrowLeft className="h-3.5 w-3.5" />
             BACK TO SHOP
           </Link>
@@ -128,61 +128,61 @@ const ProductDetailsInner: React.FC<{ product: Product; products: Product[] }> =
             <button
               type="button"
               onClick={() => setViewMode('gallery')}
-              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[10px] cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[10px] cursor-pointer transition-colors ${
                 viewMode === 'gallery'
-                  ? 'border-[#E63242] bg-[#E63242] text-[#F3F1EC]'
-                  : 'border-[#262630] bg-[#111114] text-[#C0C0C5]'
+                  ? 'border-[#8D2338] bg-[#8D2338] text-[#F2F0ED]'
+                  : 'border-[rgba(213,201,186,0.18)] bg-[#080808] text-[#D5C9BA]'
               }`}
             >
               <ImageIcon className="h-3.5 w-3.5" />
-              STUDIO GALLERY
+              FRONT / BACK / MACRO
             </button>
             <button
               type="button"
               onClick={() => setViewMode('3d')}
-              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[10px] cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[10px] cursor-pointer transition-colors ${
                 viewMode === '3d'
-                  ? 'border-[#E63242] bg-[#E63242] text-[#F3F1EC]'
-                  : 'border-[#262630] bg-[#111114] text-[#C0C0C5]'
+                  ? 'border-[#8D2338] bg-[#8D2338] text-[#F2F0ED]'
+                  : 'border-[rgba(213,201,186,0.18)] bg-[#080808] text-[#D5C9BA]'
               }`}
             >
               <Box className="h-3.5 w-3.5" />
-              3D GARMENT
+              3D VIEW
             </button>
           </div>
         </div>
 
-        {/* Main Split Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        {/* Main Asymmetric 60/40 Split Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div ref={viewerRef} className="lg:col-span-7">
             {viewMode === 'gallery' ? (
               <ProductViewer angles={activeAngles} productName={product.name} />
             ) : (
-              <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#24242c] bg-[#0b0b0e]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden border border-[rgba(213,201,186,0.18)] bg-[#080808]">
                 <Detail3DBoundary
                   fallback={<ProductViewer angles={activeAngles} productName={product.name} />}
                 >
                   <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 0.1, 3.2], fov: 38 }}>
-                    <color attach="background" args={['#0b0b0e']} />
-                    <ambientLight intensity={0.45} />
-                    <directionalLight position={[3, 4, 4]} intensity={2.1} color="#F3F1EC" castShadow />
-                    <spotLight position={[-4, 3, -3]} intensity={2.5} color="#E63242" />
+                    <color attach="background" args={['#080808']} />
+                    <ambientLight intensity={0.55} />
+                    <directionalLight position={[3, 4, 4]} intensity={2.2} color="#F2F0ED" castShadow />
+                    <spotLight position={[-4, 3, -3]} intensity={2.8} color="#8D2338" />
                     <Environment resolution={256}>
-                      <Lightformer form="rect" intensity={2} position={[0, 4, 2]} scale={[8, 4, 1]} rotation-x={Math.PI / 2} color="#F3F1EC" />
-                      <Lightformer form="rect" intensity={1.8} position={[-4, 1, -2]} scale={[3, 6, 1]} rotation-y={Math.PI / 2} color="#E63242" />
+                      <Lightformer form="rect" intensity={2} position={[0, 4, 2]} scale={[8, 4, 1]} rotation-x={Math.PI / 2} color="#F2F0ED" />
+                      <Lightformer form="rect" intensity={2.1} position={[-4, 1, -2]} scale={[3, 6, 1]} rotation-y={Math.PI / 2} color="#8D2338" />
                     </Environment>
                     <Suspense fallback={null}>
                       <SingleGarmentMesh
                         modelUrl={product.modelUrl}
                         colorHex={selectedColor.hex}
-                        trimHex={selectedColor.trimHex ?? '#111114'}
+                        trimHex={selectedColor.trimHex ?? '#0d0d10'}
                       />
                     </Suspense>
                     <ContactShadows position={[0, -1.05, 0]} opacity={0.75} scale={8} blur={2.4} far={3} />
                     <OrbitControls enablePan={false} minDistance={2.1} maxDistance={4.8} />
                   </Canvas>
                 </Detail3DBoundary>
-                <div className="pointer-events-none absolute bottom-4 left-4 border border-white/10 bg-[#080808]/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[#C0C0C5]">
+                <div className="pointer-events-none absolute bottom-4 left-4 border border-[rgba(213,201,186,0.2)] bg-[#080808] px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[#D5C9BA]">
                   DRAG TO ROTATE 360° · SCROLL TO ZOOM
                 </div>
               </div>
@@ -192,42 +192,42 @@ const ProductDetailsInner: React.FC<{ product: Product; products: Product[] }> =
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="lg:col-span-5 space-y-6"
+            className="lg:col-span-5 lg:sticky lg:top-24 space-y-6"
           >
-            <div className="space-y-2 border-b border-[#1d1d24] pb-5">
+            <div className="space-y-2 border-b border-[rgba(213,201,186,0.14)] pb-5">
               <div className="flex items-center gap-2.5">
                 {product.badge && (
-                  <span className="bg-[#E63242] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.22em]">
+                  <span className="bg-[#8D2338] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.22em] text-[#F2F0ED]">
                     {product.badge}
                   </span>
                 )}
-                <span className="font-mono text-[11px] tracking-[0.22em] text-[#D6C9A7]">
-                  {product.jinkiCode} // ANIMA {product.animaSync}%
+                <span className="font-mono text-[11px] tracking-[0.22em] text-[#D5C9BA]">
+                  {product.jinkiCode} // GSM_GRADE {product.animaSync}%
                 </span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-tight">
+              <h1 className="font-garment text-3xl sm:text-4xl uppercase tracking-tight text-[#F2F0ED]">
                 {product.name}
               </h1>
-              <p className="font-mono text-xs text-[#D6C9A7] uppercase">{product.subtitle}</p>
+              <p className="font-mono text-xs text-[#D5C9BA] uppercase">{product.subtitle}</p>
 
               <div className="flex items-baseline gap-3 pt-1">
-                <span className="font-mono text-2xl font-bold text-[#F3F1EC]">
+                <span className="font-mono text-2xl font-bold text-[#F2F0ED]">
                   {formatINR(product.priceInr)}
                 </span>
                 {product.compareAtInr && (
-                  <span className="font-mono text-sm text-[#77777D] line-through">
+                  <span className="font-mono text-sm text-[#B8B8B8]/70 line-through">
                     {formatINR(product.compareAtInr)}
                   </span>
                 )}
-                <span className="font-mono text-[10px] tracking-[0.18em] text-[#77777D]">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[#B8B8B8]">
                   DEMO GST AT CHECKOUT
                 </span>
               </div>
             </div>
 
-            <p className="text-sm leading-relaxed text-[#C0C0C5]">{product.description}</p>
-            <p className="border-l-2 border-[#E63242] pl-3 font-mono text-[11px] text-[#D6C9A7]">
+            <p className="font-sans-body text-sm leading-relaxed text-[#D5C9BA]">{product.description}</p>
+            <p className="border-l-2 border-[#8D2338] pl-3 font-mono text-[11px] text-[#B8B8B8]">
               {product.jinkiNote}
             </p>
 
@@ -244,20 +244,20 @@ const ProductDetailsInner: React.FC<{ product: Product; products: Product[] }> =
             />
 
             <div className="space-y-3 pt-2">
-              <div className="flex items-center justify-between font-mono text-[11px] text-[#77777D]">
+              <div className="flex items-center justify-between font-mono text-[11px] text-[#B8B8B8]">
                 <span>QUANTITY</span>
-                <span>
-                  {product.available ? `${product.stock} UNITS IN STUDIO STOCK` : 'OUT OF STOCK'}
+                <span className={product.available ? 'text-[#D5C9BA]' : 'text-[#8D2338]'}>
+                  {product.available ? `${product.stock} UNITS IN ATELIER STOCK` : 'OUT OF STOCK'}
                 </span>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
-                <div className="inline-flex items-center justify-between border border-[#2a2a33] bg-[#111114] px-3 py-2 sm:w-36">
+                <div className="inline-flex items-center justify-between border border-[rgba(213,201,186,0.2)] bg-[#080808] px-3 py-2 sm:w-36">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
-                    className="p-1.5 text-[#C0C0C5] hover:text-[#F3F1EC] cursor-pointer"
+                    className="p-1.5 text-[#B8B8B8] hover:text-[#F2F0ED] cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -266,7 +266,7 @@ const ProductDetailsInner: React.FC<{ product: Product; products: Product[] }> =
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                     aria-label="Increase quantity"
-                    className="p-1.5 text-[#C0C0C5] hover:text-[#F3F1EC] cursor-pointer"
+                    className="p-1.5 text-[#B8B8B8] hover:text-[#F2F0ED] cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -278,10 +278,10 @@ const ProductDetailsInner: React.FC<{ product: Product; products: Product[] }> =
                   onClick={handleAdd}
                   className={`flex-1 inline-flex items-center justify-center gap-2.5 py-4 font-mono text-xs font-bold tracking-[0.24em] transition-all cursor-pointer ${
                     !product.available
-                      ? 'bg-[#222228] text-[#77777D] cursor-not-allowed'
+                      ? 'bg-[#390D19]/30 border border-[rgba(213,201,186,0.14)] text-[#B8B8B8] cursor-not-allowed'
                       : justAdded
-                        ? 'bg-[#D6C9A7] text-[#080808]'
-                        : 'bg-[#E63242] text-[#F3F1EC] hover:bg-[#c82332]'
+                        ? 'bg-[#D5C9BA] text-[#080808]'
+                        : 'bg-[#8D2338] border border-[#8D2338] text-[#F2F0ED] hover:bg-[#390D19]'
                   }`}
                 >
                   {justAdded ? (
@@ -300,60 +300,64 @@ const ProductDetailsInner: React.FC<{ product: Product; products: Product[] }> =
 
               <Link
                 to={`/try-on?sku=${encodeURIComponent(product.name)}`}
-                className="flex w-full items-center justify-center gap-2 border border-[#E63242] bg-[#17171C] py-3.5 font-mono text-xs font-bold tracking-[0.22em] text-[#F3F1EC] hover:bg-[#E63242] transition-colors"
+                className="flex w-full items-center justify-center gap-2 border border-[#8D2338] bg-[#390D19]/40 py-3.5 font-mono text-xs font-bold tracking-[0.22em] text-[#F2F0ED] hover:bg-[#8D2338] transition-colors"
               >
                 TRY ON ME ↗ — VIRTUAL FITTING CHAMBER
               </Link>
             </div>
 
-            <div className="divide-y divide-[#1d1d24] border border-[#1d1d24] bg-[#111114]">
+            <div className="divide-y divide-[rgba(213,201,186,0.14)] border border-[rgba(213,201,186,0.16)] bg-[#0c0c10]">
               <div className="p-4">
-                <p className="font-mono text-[10px] tracking-[0.22em] text-[#E63242] uppercase">
-                  FABRIC & HARDWARE
+                <p className="font-mono text-[10px] tracking-[0.22em] text-[#8D2338] uppercase">
+                  FABRIC &amp; HARDWARE
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#C0C0C5]">
+                <p className="mt-1.5 font-sans-body text-xs leading-relaxed text-[#D5C9BA]">
                   {product.fabricDetails}
                 </p>
               </div>
               <div className="p-4">
-                <p className="font-mono text-[10px] tracking-[0.22em] text-[#D6C9A7] uppercase">
-                  SILHOUETTE & FIT
+                <p className="font-mono text-[10px] tracking-[0.22em] text-[#D5C9BA] uppercase">
+                  SILHOUETTE &amp; FIT
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#C0C0C5]">{product.fitNotes}</p>
+                <p className="mt-1.5 font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
+                  {product.fitNotes}
+                </p>
               </div>
               <div className="p-4">
-                <p className="font-mono text-[10px] tracking-[0.22em] text-[#77777D] uppercase">
+                <p className="font-mono text-[10px] tracking-[0.22em] text-[#B8B8B8] uppercase">
                   GARMENT CARE
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#C0C0C5]">{product.careNotes}</p>
+                <p className="mt-1.5 font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
+                  {product.careNotes}
+                </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 font-mono text-[10px] tracking-[0.15em] text-[#77777D]">
-              <div className="flex items-center gap-2 border border-[#1f1f26] p-3">
-                <Truck className="h-4 w-4 text-[#E63242] shrink-0" />
+            <div className="grid grid-cols-2 gap-3 font-mono text-[10px] tracking-[0.15em] text-[#B8B8B8]">
+              <div className="flex items-center gap-2 border border-[rgba(213,201,186,0.14)] p-3">
+                <Truck className="h-4 w-4 text-[#8D2338] shrink-0" />
                 <span>FREE SHIPPING OVER ₹5,000</span>
               </div>
-              <div className="flex items-center gap-2 border border-[#1f1f26] p-3">
-                <ShieldCheck className="h-4 w-4 text-[#D6C9A7] shrink-0" />
-                <span>SIMULATED DEMO ORDERING</span>
+              <div className="flex items-center gap-2 border border-[rgba(213,201,186,0.14)] p-3">
+                <ShieldCheck className="h-4 w-4 text-[#D5C9BA] shrink-0" />
+                <span>[DEMO_ENVIRONMENT]</span>
               </div>
             </div>
           </motion.div>
         </div>
 
         {/* Related */}
-        <section className="mt-20 border-t border-[#1d1d24] pt-14">
+        <section className="mt-20 border-t border-[rgba(213,201,186,0.14)] pt-14">
           <div className="mb-8 flex items-end justify-between">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.25em] text-[#E63242]">PAIR WITH</p>
-              <h2 className="mt-1 font-display text-2xl sm:text-3xl uppercase">
+              <p className="font-mono text-[10px] tracking-[0.25em] text-[#8D2338]">PAIR WITH</p>
+              <h2 className="mt-1 font-syne text-2xl sm:text-3xl uppercase text-[#F2F0ED]">
                 MORE FROM DROP_001
               </h2>
             </div>
             <Link
               to="/shop"
-              className="font-mono text-xs tracking-[0.2em] text-[#C0C0C5] hover:text-[#E63242]"
+              className="font-mono text-xs tracking-[0.2em] text-[#B8B8B8] hover:text-[#F2F0ED] border-b border-transparent hover:border-[#8D2338]"
             >
               ALL 12 PIECES →
             </Link>

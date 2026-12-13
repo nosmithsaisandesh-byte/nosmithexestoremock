@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 84" fill="none">
   <defs>
     <linearGradient id="wmChrome" x1="0" y1="0" x2="680" y2="84" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="42%" stop-color="#D8D8DC"/>
-      <stop offset="72%" stop-color="#8B8C94"/>
-      <stop offset="100%" stop-color="#F3F1EC"/>
+      <stop offset="0%" stop-color="#F2F0ED"/>
+      <stop offset="42%" stop-color="#B8B8B8"/>
+      <stop offset="72%" stop-color="#7D7D84"/>
+      <stop offset="100%" stop-color="#F2F0ED"/>
     </linearGradient>
   </defs>
   <g transform="skewX(-8) translate(16, 4)">
@@ -15,9 +15,9 @@
     <path d="M294 8 L310 8 L298 74 L282 74 Z" fill="url(#wmChrome)"/>
     <path d="M318 8 L374 8 L371 21 L352 21 L342 74 L327 74 L337 21 L315 21 Z" fill="url(#wmChrome)"/>
     <path d="M380 8 L395 8 L390 34 L418 34 L423 8 L438 8 L426 74 L411 74 L416 47 L388 47 L383 74 L368 74 Z" fill="url(#wmChrome)"/>
-    <polygon points="444,61 459,61 456,74 441,74" fill="#E63242"/>
-    <path d="M472 8 L522 8 L519 21 L485 21 L483 34 L513 34 L511 46 L481 46 L479 61 L514 61 L511 74 L460 74 Z" fill="#E63242"/>
-    <path d="M532 8 L549 8 L560 30 L579 8 L596 8 L569 40 L585 74 L568 74 L556 49 L534 74 L517 74 L547 40 Z" fill="#E63242"/>
-    <path d="M604 8 L654 8 L651 21 L617 21 L615 34 L645 34 L643 46 L613 46 L611 61 L646 61 L643 74 L592 74 Z" fill="#E63242"/>
+    <polygon points="444,61 459,61 456,74 441,74" fill="#8D2338"/>
+    <path d="M472 8 L522 8 L519 21 L485 21 L483 34 L513 34 L511 46 L481 46 L479 61 L514 61 L511 74 L460 74 Z" fill="#8D2338"/>
+    <path d="M532 8 L549 8 L560 30 L579 8 L596 8 L569 40 L585 74 L568 74 L556 49 L534 74 L517 74 L547 40 Z" fill="#8D2338"/>
+    <path d="M604 8 L654 8 L651 21 L617 21 L615 34 L645 34 L643 46 L613 46 L611 61 L646 61 L643 74 L592 74 Z" fill="#8D2338"/>
   </g>
 </svg>

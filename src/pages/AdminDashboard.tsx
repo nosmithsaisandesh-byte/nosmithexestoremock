@@ -105,8 +105,8 @@ export const AdminDashboard: React.FC = () => {
       collection: 'DROP_001',
       modelUrl: '/assets/models/01-void-hoodie.glb',
       animaSync: 90,
-      jinkiCode: 'JINKI_CUSTOM // STUDIO',
-      jinkiNote: 'Forged via NOSMITH.EXE Demo Admin Console.',
+      jinkiCode: 'SPEC_CUSTOM // STUDIO',
+      jinkiNote: 'Created via NOSMITH.EXE Demo Admin Console.',
       description: 'Studio-created garment added via NOSMITH.EXE Demo Admin.',
       fabricDetails: '500 GSM Combed Heavyweight Cotton.',
       fitNotes: 'Boxy Y2K oversized fit.',
@@ -128,17 +128,17 @@ export const AdminDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] pt-28 pb-20 text-[#F3F1EC]">
+    <div className="min-h-screen bg-[#080808] pt-28 pb-20 text-[#F2F0ED]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-8">
         {/* DEMO BANNER */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border border-[#E63242]/60 bg-[#E63242]/10 p-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border border-[#8D2338]/60 bg-[#8D2338]/10 p-4">
           <div className="flex items-start sm:items-center gap-3">
-            <AlertTriangle className="h-5 w-5 text-[#E63242] shrink-0" />
+            <AlertTriangle className="h-5 w-5 text-[#8D2338] shrink-0" />
             <div>
-              <p className="font-mono text-xs font-bold tracking-[0.18em] text-[#F3F1EC]">
+              <p className="font-mono text-xs font-bold tracking-[0.18em] text-[#F2F0ED]">
                 DEMO MANAGEMENT DASHBOARD — NOT A PRODUCTION ADMIN SYSTEM
               </p>
-              <p className="text-xs text-[#C0C0C5]">
+              <p className="text-xs text-[#B8B8B8]">
                 All revenue, invoices, stock edits, orders, and bookings are simulated in browser
                 LocalStorage.
               </p>
@@ -147,7 +147,7 @@ export const AdminDashboard: React.FC = () => {
           <button
             type="button"
             onClick={resetDemoState}
-            className="inline-flex items-center gap-2 border border-[#2f2f38] bg-[#080808] px-3.5 py-2 font-mono text-[10px] tracking-[0.18em] text-[#D6C9A7] hover:border-[#E63242] cursor-pointer self-start md:self-auto"
+            className="inline-flex items-center gap-2 border border-[#2f2f38] bg-[#080808] px-3.5 py-2 font-mono text-[10px] tracking-[0.18em] text-[#D5C9BA] hover:border-[#8D2338] cursor-pointer self-start md:self-auto"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             RESET DEMO DATA
@@ -157,7 +157,7 @@ export const AdminDashboard: React.FC = () => {
         {/* Header + Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-[#1d1d24] pb-6">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.28em] text-[#E63242]">
+            <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
               INTERNAL CONSOLE // NOSMITH.EXE
             </p>
             <h1 className="mt-1 font-display text-3xl sm:text-4xl uppercase tracking-tight">
@@ -180,8 +180,8 @@ export const AdminDashboard: React.FC = () => {
                 type="button"
                 onClick={() => setTab(t.id)}
                 className={`border px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] transition-colors cursor-pointer ${tab === t.id
-                    ? 'border-[#E63242] bg-[#E63242] text-[#F3F1EC] font-bold'
-                    : 'border-[#25252e] bg-[#111114] text-[#C0C0C5] hover:border-[#C0C0C5]'
+                    ? 'border-[#8D2338] bg-[#8D2338] text-[#F2F0ED] font-bold'
+                    : 'border-[#25252e] bg-[#0c0c10] text-[#B8B8B8] hover:border-[#B8B8B8]'
                   }`}
               >
                 {t.label}
@@ -194,67 +194,67 @@ export const AdminDashboard: React.FC = () => {
         {tab === 'overview' && (
           <div className="space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="border border-[#1f1f27] bg-[#111114] p-5">
+              <div className="border border-[#1f1f27] bg-[#0c0c10] p-5">
                 <div className="flex items-center justify-between font-mono text-[10px] text-[#77777D]">
                   <span>TOTAL MOCK REVENUE</span>
-                  <IndianRupee className="h-4 w-4 text-[#E63242]" />
+                  <IndianRupee className="h-4 w-4 text-[#8D2338]" />
                 </div>
-                <p className="mt-2 font-display text-3xl text-[#F3F1EC]">
+                <p className="mt-2 font-display text-3xl text-[#F2F0ED]">
                   {formatINR(metrics.totalRevenue)}
                 </p>
-                <p className="mt-1 font-mono text-[10px] text-[#D6C9A7]">
+                <p className="mt-1 font-mono text-[10px] text-[#D5C9BA]">
                   EXCLUDING CANCELLED ORDERS
                 </p>
               </div>
 
-              <div className="border border-[#1f1f27] bg-[#111114] p-5">
+              <div className="border border-[#1f1f27] bg-[#0c0c10] p-5">
                 <div className="flex items-center justify-between font-mono text-[10px] text-[#77777D]">
                   <span>ORDERS (PENDING / DONE)</span>
-                  <ShoppingCart className="h-4 w-4 text-[#C0C0C5]" />
+                  <ShoppingCart className="h-4 w-4 text-[#B8B8B8]" />
                 </div>
-                <p className="mt-2 font-display text-3xl text-[#F3F1EC]">{metrics.totalOrders}</p>
-                <p className="mt-1 font-mono text-[10px] text-[#C0C0C5]">
+                <p className="mt-2 font-display text-3xl text-[#F2F0ED]">{metrics.totalOrders}</p>
+                <p className="mt-1 font-mono text-[10px] text-[#B8B8B8]">
                   {metrics.pendingOrders} PENDING · {metrics.completedOrders} COMPLETED
                 </p>
               </div>
 
-              <div className="border border-[#1f1f27] bg-[#111114] p-5">
+              <div className="border border-[#1f1f27] bg-[#0c0c10] p-5">
                 <div className="flex items-center justify-between font-mono text-[10px] text-[#77777D]">
                   <span>PRODUCTS & INVENTORY</span>
-                  <Package className="h-4 w-4 text-[#D6C9A7]" />
+                  <Package className="h-4 w-4 text-[#D5C9BA]" />
                 </div>
-                <p className="mt-2 font-display text-3xl text-[#F3F1EC]">
+                <p className="mt-2 font-display text-3xl text-[#F2F0ED]">
                   {metrics.totalProducts} SKUS
                 </p>
-                <p className="mt-1 font-mono text-[10px] text-[#C0C0C5]">
+                <p className="mt-1 font-mono text-[10px] text-[#B8B8B8]">
                   {metrics.totalInventory} TOTAL UNITS IN STOCK
                 </p>
               </div>
 
-              <div className="border border-[#1f1f27] bg-[#111114] p-5">
+              <div className="border border-[#1f1f27] bg-[#0c0c10] p-5">
                 <div className="flex items-center justify-between font-mono text-[10px] text-[#77777D]">
                   <span>STUDIO BOOKINGS</span>
-                  <Calendar className="h-4 w-4 text-[#E63242]" />
+                  <Calendar className="h-4 w-4 text-[#8D2338]" />
                 </div>
-                <p className="mt-2 font-display text-3xl text-[#F3F1EC]">
+                <p className="mt-2 font-display text-3xl text-[#F2F0ED]">
                   {metrics.activeBookings}
                 </p>
-                <p className="mt-1 font-mono text-[10px] text-[#C0C0C5]">
+                <p className="mt-1 font-mono text-[10px] text-[#B8B8B8]">
                   ACTIVE STUDIO RESERVATIONS
                 </p>
               </div>
             </div>
 
             {/* Recent Transactions */}
-            <div className="border border-[#1f1f27] bg-[#111114] p-5 sm:p-6">
+            <div className="border border-[#1f1f27] bg-[#0c0c10] p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-mono text-xs tracking-[0.22em] text-[#D6C9A7] uppercase">
+                <h2 className="font-mono text-xs tracking-[0.22em] text-[#D5C9BA] uppercase">
                   RECENT MOCK TRANSACTIONS
                 </h2>
                 <button
                   type="button"
                   onClick={() => setTab('orders')}
-                  className="font-mono text-[10px] text-[#E63242] hover:underline cursor-pointer"
+                  className="font-mono text-[10px] text-[#8D2338] hover:underline cursor-pointer"
                 >
                   MANAGE ALL ORDERS →
                 </button>
@@ -275,16 +275,16 @@ export const AdminDashboard: React.FC = () => {
                   <tbody>
                     {orders.slice(0, 6).map((o) => (
                       <tr key={o.id} className="border-b border-white/[0.04]">
-                        <td className="py-3 text-[#F3F1EC]">{o.invoiceNumber}</td>
-                        <td className="py-3 text-[#C0C0C5]">{o.customer.fullName}</td>
+                        <td className="py-3 text-[#F2F0ED]">{o.invoiceNumber}</td>
+                        <td className="py-3 text-[#B8B8B8]">{o.customer.fullName}</td>
                         <td className="py-3 text-[#77777D]">{o.paymentMethod}</td>
                         <td className="py-3">
                           <span
                             className={`px-2 py-0.5 text-[10px] ${o.status === 'Completed'
-                                ? 'bg-[#D6C9A7]/20 text-[#D6C9A7]'
+                                ? 'bg-[#D5C9BA]/20 text-[#D5C9BA]'
                                 : o.status === 'Cancelled'
-                                  ? 'bg-[#E63242]/20 text-[#E63242]'
-                                  : 'bg-white/10 text-[#F3F1EC]'
+                                  ? 'bg-[#8D2338]/20 text-[#8D2338]'
+                                  : 'bg-white/10 text-[#F2F0ED]'
                               }`}
                           >
                             {o.status.toUpperCase()}
@@ -295,7 +295,7 @@ export const AdminDashboard: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => generateInvoicePdf(o)}
-                            className="text-[#E63242] hover:underline cursor-pointer"
+                            className="text-[#8D2338] hover:underline cursor-pointer"
                           >
                             PDF
                           </button>
@@ -320,14 +320,14 @@ export const AdminDashboard: React.FC = () => {
                   value={orderSearch}
                   onChange={(e) => setOrderSearch(e.target.value)}
                   placeholder="Search order ID, invoice, customer, city..."
-                  className="w-full border border-[#2a2a33] bg-[#111114] pl-9 pr-3 py-2.5 font-mono text-xs text-[#F3F1EC]"
+                  className="w-full border border-[#2a2a33] bg-[#0c0c10] pl-9 pr-3 py-2.5 font-mono text-xs text-[#F2F0ED]"
                 />
               </div>
 
               <select
                 value={orderStatusFilter}
                 onChange={(e) => setOrderStatusFilter(e.target.value as 'ALL' | OrderStatus)}
-                className="border border-[#2a2a33] bg-[#111114] px-3 py-2.5 font-mono text-xs text-[#F3F1EC]"
+                className="border border-[#2a2a33] bg-[#0c0c10] px-3 py-2.5 font-mono text-xs text-[#F2F0ED]"
               >
                 <option value="ALL">ALL STATUSES</option>
                 <option value="Pending">Pending</option>
@@ -338,7 +338,7 @@ export const AdminDashboard: React.FC = () => {
               </select>
             </div>
 
-            <div className="border border-[#1f1f27] bg-[#111114] overflow-x-auto">
+            <div className="border border-[#1f1f27] bg-[#0c0c10] overflow-x-auto">
               <table className="w-full font-mono text-xs">
                 <thead>
                   <tr className="border-b border-white/[0.08] text-[#77777D]">
@@ -354,7 +354,7 @@ export const AdminDashboard: React.FC = () => {
                   {filteredOrders.map((o) => (
                     <tr key={o.id} className="border-b border-white/[0.05]">
                       <td className="p-4">
-                        <div className="font-bold text-[#F3F1EC]">{o.id}</div>
+                        <div className="font-bold text-[#F2F0ED]">{o.id}</div>
                         <div className="text-[10px] text-[#77777D]">
                           {formatShortDate(o.createdAt)}
                         </div>
@@ -363,12 +363,12 @@ export const AdminDashboard: React.FC = () => {
                         <div>{o.customer.fullName}</div>
                         <div className="text-[10px] text-[#77777D]">{o.customer.city}</div>
                       </td>
-                      <td className="p-4 text-[#C0C0C5]">{o.items.length} line(s)</td>
+                      <td className="p-4 text-[#B8B8B8]">{o.items.length} line(s)</td>
                       <td className="p-4">
                         <select
                           value={o.status}
                           onChange={(e) => updateOrderStatus(o.id, e.target.value as OrderStatus)}
-                          className="border border-[#2b2b34] bg-[#080808] px-2.5 py-1.5 text-xs text-[#F3F1EC] cursor-pointer"
+                          className="border border-[#2b2b34] bg-[#080808] px-2.5 py-1.5 text-xs text-[#F2F0ED] cursor-pointer"
                         >
                           <option value="Pending">Pending</option>
                           <option value="Processing">Processing</option>
@@ -382,7 +382,7 @@ export const AdminDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setPreviewOrder(o)}
-                          className="inline-flex items-center gap-1 border border-[#2b2b34] px-2.5 py-1 hover:border-[#E63242] cursor-pointer"
+                          className="inline-flex items-center gap-1 border border-[#2b2b34] px-2.5 py-1 hover:border-[#8D2338] cursor-pointer"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           VIEW
@@ -390,7 +390,7 @@ export const AdminDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => generateInvoicePdf(o)}
-                          className="inline-flex items-center gap-1 bg-[#E63242] px-2.5 py-1 text-[#F3F1EC] cursor-pointer"
+                          className="inline-flex items-center gap-1 bg-[#8D2338] px-2.5 py-1 text-[#F2F0ED] cursor-pointer"
                         >
                           <Download className="h-3.5 w-3.5" />
                           PDF
@@ -409,8 +409,8 @@ export const AdminDashboard: React.FC = () => {
           <div className="space-y-8">
             <CreateInvoiceForm onCreated={(created) => setPreviewOrder(created)} />
 
-            <div className="border border-[#1f1f27] bg-[#111114] overflow-x-auto">
-              <div className="border-b border-white/[0.08] p-4 font-mono text-xs tracking-[0.2em] text-[#C0C0C5]">
+            <div className="border border-[#1f1f27] bg-[#0c0c10] overflow-x-auto">
+              <div className="border-b border-white/[0.08] p-4 font-mono text-xs tracking-[0.2em] text-[#B8B8B8]">
                 ALL GENERATED MOCK INVOICES
               </div>
               <table className="w-full font-mono text-xs">
@@ -427,8 +427,8 @@ export const AdminDashboard: React.FC = () => {
                 <tbody>
                   {orders.map((o) => (
                     <tr key={o.id} className="border-b border-white/[0.05]">
-                      <td className="p-4 font-bold text-[#F3F1EC]">{o.invoiceNumber}</td>
-                      <td className="p-4 text-[#C0C0C5]">{o.customer.fullName}</td>
+                      <td className="p-4 font-bold text-[#F2F0ED]">{o.invoiceNumber}</td>
+                      <td className="p-4 text-[#B8B8B8]">{o.customer.fullName}</td>
                       <td className="p-4 text-right text-[#77777D]">
                         {formatINR(o.gstInr)} ({o.gstRatePercent}%)
                       </td>
@@ -436,10 +436,10 @@ export const AdminDashboard: React.FC = () => {
                       <td className="p-4">
                         <span
                           className={`px-2 py-0.5 text-[10px] ${o.invoiceStatus === 'Paid'
-                              ? 'bg-[#D6C9A7]/20 text-[#D6C9A7]'
+                              ? 'bg-[#D5C9BA]/20 text-[#D5C9BA]'
                               : o.invoiceStatus === 'Cancelled'
-                                ? 'bg-[#E63242]/20 text-[#E63242]'
-                                : 'bg-white/10 text-[#F3F1EC]'
+                                ? 'bg-[#8D2338]/20 text-[#8D2338]'
+                                : 'bg-white/10 text-[#F2F0ED]'
                             }`}
                         >
                           {o.invoiceStatus.toUpperCase()}
@@ -449,7 +449,7 @@ export const AdminDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setPreviewOrder(o)}
-                          className="inline-flex items-center gap-1 border border-[#2b2b34] px-2.5 py-1 hover:border-[#E63242] cursor-pointer"
+                          className="inline-flex items-center gap-1 border border-[#2b2b34] px-2.5 py-1 hover:border-[#8D2338] cursor-pointer"
                         >
                           <FileText className="h-3.5 w-3.5" />
                           PREVIEW
@@ -457,7 +457,7 @@ export const AdminDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => generateInvoicePdf(o)}
-                          className="inline-flex items-center gap-1 bg-[#E63242] px-2.5 py-1 text-[#F3F1EC] cursor-pointer"
+                          className="inline-flex items-center gap-1 bg-[#8D2338] px-2.5 py-1 text-[#F2F0ED] cursor-pointer"
                         >
                           <Download className="h-3.5 w-3.5" />
                           PDF
@@ -481,7 +481,7 @@ export const AdminDashboard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAddProduct((v) => !v)}
-                className="inline-flex items-center gap-2 bg-[#E63242] px-4 py-2.5 font-mono text-xs font-bold tracking-[0.18em] text-[#F3F1EC] cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#8D2338] px-4 py-2.5 font-mono text-xs font-bold tracking-[0.18em] text-[#F2F0ED] cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 ADD PRODUCT
@@ -491,7 +491,7 @@ export const AdminDashboard: React.FC = () => {
             {showAddProduct && (
               <form
                 onSubmit={handleAddProduct}
-                className="border border-[#E63242]/50 bg-[#111114] p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end"
+                className="border border-[#8D2338]/50 bg-[#0c0c10] p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end"
               >
                 <label className="space-y-1 font-mono text-[10px] text-[#77777D]">
                   <span>GARMENT NAME *</span>
@@ -501,7 +501,7 @@ export const AdminDashboard: React.FC = () => {
                     value={newProdName}
                     onChange={(e) => setNewProdName(e.target.value)}
                     placeholder="PHANTOM_02 Hoodie"
-                    className="w-full border border-[#2a2a33] bg-[#080808] px-3 py-2 text-xs text-[#F3F1EC]"
+                    className="w-full border border-[#2a2a33] bg-[#080808] px-3 py-2 text-xs text-[#F2F0ED]"
                   />
                 </label>
                 <label className="space-y-1 font-mono text-[10px] text-[#77777D]">
@@ -510,7 +510,7 @@ export const AdminDashboard: React.FC = () => {
                     type="text"
                     value={newProdSku}
                     onChange={(e) => setNewProdSku(e.target.value)}
-                    className="w-full border border-[#2a2a33] bg-[#080808] px-3 py-2 text-xs text-[#F3F1EC]"
+                    className="w-full border border-[#2a2a33] bg-[#080808] px-3 py-2 text-xs text-[#F2F0ED]"
                   />
                 </label>
                 <label className="space-y-1 font-mono text-[10px] text-[#77777D]">
@@ -518,7 +518,7 @@ export const AdminDashboard: React.FC = () => {
                   <select
                     value={newProdCat}
                     onChange={(e) => setNewProdCat(e.target.value as Category)}
-                    className="w-full border border-[#2a2a33] bg-[#080808] px-3 py-2 text-xs text-[#F3F1EC]"
+                    className="w-full border border-[#2a2a33] bg-[#080808] px-3 py-2 text-xs text-[#F2F0ED]"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -535,27 +535,27 @@ export const AdminDashboard: React.FC = () => {
                       min={100}
                       value={newProdPrice}
                       onChange={(e) => setNewProdPrice(Number(e.target.value))}
-                      className="w-1/2 border border-[#2a2a33] bg-[#080808] px-2 py-2 text-xs text-[#F3F1EC]"
+                      className="w-1/2 border border-[#2a2a33] bg-[#080808] px-2 py-2 text-xs text-[#F2F0ED]"
                     />
                     <input
                       type="number"
                       min={0}
                       value={newProdStock}
                       onChange={(e) => setNewProdStock(Number(e.target.value))}
-                      className="w-1/2 border border-[#2a2a33] bg-[#080808] px-2 py-2 text-xs text-[#F3F1EC]"
+                      className="w-1/2 border border-[#2a2a33] bg-[#080808] px-2 py-2 text-xs text-[#F2F0ED]"
                     />
                   </div>
                 </label>
                 <button
                   type="submit"
-                  className="bg-[#E63242] py-2.5 font-mono text-xs font-bold text-[#F3F1EC] cursor-pointer"
+                  className="bg-[#8D2338] py-2.5 font-mono text-xs font-bold text-[#F2F0ED] cursor-pointer"
                 >
                   SAVE SKU
                 </button>
               </form>
             )}
 
-            <div className="border border-[#1f1f27] bg-[#111114] overflow-x-auto">
+            <div className="border border-[#1f1f27] bg-[#0c0c10] overflow-x-auto">
               <table className="w-full font-mono text-xs">
                 <thead>
                   <tr className="border-b border-white/[0.08] text-[#77777D]">
@@ -585,16 +585,16 @@ export const AdminDashboard: React.FC = () => {
                                   type="text"
                                   value={p.name}
                                   onChange={(e) => updateProduct({ ...p, name: e.target.value })}
-                                  className="border border-[#E63242] bg-[#080808] px-2 py-1 text-xs text-[#F3F1EC]"
+                                  className="border border-[#8D2338] bg-[#080808] px-2 py-1 text-xs text-[#F2F0ED]"
                                 />
                               ) : (
-                                <div className="font-bold text-[#F3F1EC]">{p.name}</div>
+                                <div className="font-bold text-[#F2F0ED]">{p.name}</div>
                               )}
                               <div className="text-[10px] text-[#77777D]">{p.sku}</div>
                             </div>
                           </div>
                         </td>
-                        <td className="p-4 text-[#C0C0C5]">{p.category}</td>
+                        <td className="p-4 text-[#B8B8B8]">{p.category}</td>
                         <td className="p-4 text-right">
                           {isEditing ? (
                             <input
@@ -606,7 +606,7 @@ export const AdminDashboard: React.FC = () => {
                                   priceInr: Math.max(0, Number(e.target.value)),
                                 })
                               }
-                              className="w-24 border border-[#E63242] bg-[#080808] px-2 py-1 text-right text-xs text-[#F3F1EC]"
+                              className="w-24 border border-[#8D2338] bg-[#080808] px-2 py-1 text-right text-xs text-[#F2F0ED]"
                             />
                           ) : (
                             formatINR(p.priceInr)
@@ -626,7 +626,7 @@ export const AdminDashboard: React.FC = () => {
                                 available: nextStock > 0 ? p.available : false,
                               });
                             }}
-                            className="w-16 border border-[#2a2a33] bg-[#080808] px-2 py-1 text-right text-xs text-[#F3F1EC]"
+                            className="w-16 border border-[#2a2a33] bg-[#080808] px-2 py-1 text-right text-xs text-[#F2F0ED]"
                           />
                         </td>
                         <td className="p-4 text-center">
@@ -634,8 +634,8 @@ export const AdminDashboard: React.FC = () => {
                             type="button"
                             onClick={() => updateProduct({ ...p, available: !p.available })}
                             className={`px-3 py-1 text-[10px] font-bold cursor-pointer ${p.available
-                                ? 'bg-[#D6C9A7]/20 text-[#D6C9A7]'
-                                : 'bg-[#E63242]/20 text-[#E63242]'
+                                ? 'bg-[#D5C9BA]/20 text-[#D5C9BA]'
+                                : 'bg-[#8D2338]/20 text-[#8D2338]'
                               }`}
                           >
                             {p.available ? 'AVAILABLE' : 'UNAVAILABLE'}
@@ -645,7 +645,7 @@ export const AdminDashboard: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setEditingProdId(isEditing ? null : p.id)}
-                            className="border border-[#2b2b34] px-3 py-1 hover:border-[#E63242] cursor-pointer"
+                            className="border border-[#2b2b34] px-3 py-1 hover:border-[#8D2338] cursor-pointer"
                           >
                             {isEditing ? 'DONE' : 'EDIT'}
                           </button>
@@ -661,7 +661,7 @@ export const AdminDashboard: React.FC = () => {
 
         {/* BOOKINGS TAB */}
         {tab === 'bookings' && (
-          <div className="border border-[#1f1f27] bg-[#111114] overflow-x-auto">
+          <div className="border border-[#1f1f27] bg-[#0c0c10] overflow-x-auto">
             <table className="w-full font-mono text-xs">
               <thead>
                 <tr className="border-b border-white/[0.08] text-[#77777D]">
@@ -676,22 +676,22 @@ export const AdminDashboard: React.FC = () => {
               <tbody>
                 {bookings.map((bk) => (
                   <tr key={bk.id} className="border-b border-white/[0.05]">
-                    <td className="p-4 font-bold text-[#F3F1EC]">{bk.reference}</td>
+                    <td className="p-4 font-bold text-[#F2F0ED]">{bk.reference}</td>
                     <td className="p-4">
                       <div>{bk.customerName}</div>
                       <div className="text-[10px] text-[#77777D]">{bk.customerEmail}</div>
                     </td>
-                    <td className="p-4 text-[#C0C0C5]">{bk.sessionType}</td>
-                    <td className="p-4 text-[#D6C9A7]">
+                    <td className="p-4 text-[#B8B8B8]">{bk.sessionType}</td>
+                    <td className="p-4 text-[#D5C9BA]">
                       {bk.date} @ {bk.timeSlot}
                     </td>
                     <td className="p-4">
                       <span
                         className={`px-2 py-0.5 text-[10px] ${bk.status === 'Confirmed'
-                            ? 'bg-[#D6C9A7]/20 text-[#D6C9A7]'
+                            ? 'bg-[#D5C9BA]/20 text-[#D5C9BA]'
                             : bk.status === 'Cancelled'
-                              ? 'bg-[#E63242]/20 text-[#E63242]'
-                              : 'bg-white/10 text-[#F3F1EC]'
+                              ? 'bg-[#8D2338]/20 text-[#8D2338]'
+                              : 'bg-white/10 text-[#F2F0ED]'
                           }`}
                       >
                         {bk.status.toUpperCase()}
@@ -701,14 +701,14 @@ export const AdminDashboard: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => updateBookingStatus(bk.id, 'Confirmed')}
-                        className="border border-[#2b2b34] px-2.5 py-1 text-[#D6C9A7] hover:border-[#D6C9A7] cursor-pointer"
+                        className="border border-[#2b2b34] px-2.5 py-1 text-[#D5C9BA] hover:border-[#D5C9BA] cursor-pointer"
                       >
                         APPROVE
                       </button>
                       <button
                         type="button"
                         onClick={() => updateBookingStatus(bk.id, 'Cancelled')}
-                        className="border border-[#2b2b34] px-2.5 py-1 text-[#E63242] hover:border-[#E63242] cursor-pointer"
+                        className="border border-[#2b2b34] px-2.5 py-1 text-[#8D2338] hover:border-[#8D2338] cursor-pointer"
                       >
                         CANCEL
                       </button>

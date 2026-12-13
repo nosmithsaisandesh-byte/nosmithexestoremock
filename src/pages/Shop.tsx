@@ -72,11 +72,11 @@ export const Shop: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] pt-28 pb-20 text-[#F3F1EC]">
+    <div className="min-h-screen bg-[#080808] pt-28 pb-20 text-[#F2F0ED]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="border-b border-[#1d1d24] pb-8">
-          <p className="font-mono text-[10px] tracking-[0.28em] text-[#E63242]">
+          <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
             ARCHIVE CATALOG // DROP_001
           </p>
           <div className="mt-2 flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -102,14 +102,14 @@ export const Shop: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="SEARCH SKU, HOODIE, DENIM..."
               aria-label="Search garments"
-              className="w-full border border-[#25252d] bg-[#111114] pl-10 pr-9 py-2.5 font-mono text-xs text-[#F3F1EC] placeholder:text-[#77777D] focus:border-[#E63242] focus:outline-none"
+              className="w-full border border-[#25252d] bg-[#0c0c10] pl-10 pr-9 py-2.5 font-mono text-xs text-[#F2F0ED] placeholder:text-[#77777D] focus:border-[#8D2338] focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#77777D] hover:text-[#F3F1EC] cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#77777D] hover:text-[#F2F0ED] cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -125,7 +125,7 @@ export const Shop: React.FC = () => {
               id="shop-sort"
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOption)}
-              className="border border-[#25252d] bg-[#111114] px-3 py-2 font-mono text-xs text-[#F3F1EC] focus:border-[#E63242] focus:outline-none cursor-pointer"
+              className="border border-[#25252d] bg-[#0c0c10] px-3 py-2 font-mono text-xs text-[#F2F0ED] focus:border-[#8D2338] focus:outline-none cursor-pointer"
             >
               <option value="featured">FEATURED</option>
               <option value="newest">NEW ARRIVALS</option>
@@ -146,8 +146,8 @@ export const Shop: React.FC = () => {
                 onClick={() => handleCategoryClick(cat)}
                 className={`border px-3.5 py-2 font-mono text-[10px] tracking-[0.18em] uppercase transition-colors cursor-pointer ${
                   active
-                    ? 'border-[#E63242] bg-[#E63242] text-[#F3F1EC] font-bold'
-                    : 'border-[#222229] bg-[#111114] text-[#C0C0C5] hover:border-[#C0C0C5]'
+                    ? 'border-[#8D2338] bg-[#8D2338] text-[#F2F0ED] font-bold'
+                    : 'border-[#222229] bg-[#0c0c10] text-[#B8B8B8] hover:border-[#B8B8B8]'
                 }`}
               >
                 {cat}
@@ -158,7 +158,7 @@ export const Shop: React.FC = () => {
 
         {/* Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="mt-16 border border-[#222229] bg-[#111114] p-12 text-center">
+          <div className="mt-16 border border-[#222229] bg-[#0c0c10] p-12 text-center">
             <p className="font-heading text-lg uppercase">NO GARMENTS MATCH YOUR FILTER</p>
             <button
               type="button"
@@ -166,7 +166,7 @@ export const Shop: React.FC = () => {
                 setSelectedCategory('ALL');
                 setQuery('');
               }}
-              className="mt-4 bg-[#E63242] px-5 py-2.5 font-mono text-xs tracking-[0.2em] text-[#F3F1EC] cursor-pointer"
+              className="mt-4 bg-[#8D2338] px-5 py-2.5 font-mono text-xs tracking-[0.2em] text-[#F2F0ED] cursor-pointer"
             >
               RESET FILTERS
             </button>

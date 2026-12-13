@@ -74,7 +74,7 @@ const BLUR_FRAG = `
       acc += vec4(r, g, b, a) * w;
     }
     acc /= 3.1;
-    vec3 streak = mix(acc.rgb, vec3(0.902, 0.196, 0.259), 0.30);
+    vec3 streak = mix(acc.rgb, vec3(0.553, 0.137, 0.220), 0.30);
     float alpha = acc.a * clamp(abs(uVel) * 0.20, 0.0, 0.52);
     if (alpha < 0.02) discard;
     gl_FragColor = vec4(streak, alpha);
@@ -416,38 +416,38 @@ const RingScene: React.FC<RingSceneProps> = ({
       <directionalLight
         position={[3.8, 5.2, 5.0]}
         intensity={2.4}
-        color="#F3F1EC"
+        color="#F2F0ED"
         castShadow
         shadow-mapSize={[1024, 1024]}
       />
-      <spotLight position={[-4.5, 3.5, -3.5]} intensity={2.8} angle={0.65} penumbra={0.8} color="#E63242" />
-      <pointLight position={[3.0, 0.6, 3.0]} intensity={1.1} color="#C0C0C5" />
+      <spotLight position={[-4.5, 3.5, -3.5]} intensity={3.1} angle={0.65} penumbra={0.8} color="#8D2338" />
+      <pointLight position={[3.0, 0.6, 3.0]} intensity={1.15} color="#B8B8B8" />
 
       <Environment resolution={256}>
-        <Lightformer form="rect" intensity={2.4} position={[0, 4, 2]} scale={[8, 4, 1]} rotation-x={Math.PI / 2} color="#F3F1EC" />
-        <Lightformer form="rect" intensity={1.8} position={[5, 1, 1]} scale={[3, 6, 1]} rotation-y={-Math.PI / 2} color="#C0C0C5" />
-        <Lightformer form="rect" intensity={2.4} position={[-5, 1.5, -2]} scale={[3, 6, 1]} rotation-y={Math.PI / 2} color="#E63242" />
+        <Lightformer form="rect" intensity={2.4} position={[0, 4, 2]} scale={[8, 4, 1]} rotation-x={Math.PI / 2} color="#F2F0ED" />
+        <Lightformer form="rect" intensity={1.8} position={[5, 1, 1]} scale={[3, 6, 1]} rotation-y={-Math.PI / 2} color="#B8B8B8" />
+        <Lightformer form="rect" intensity={2.6} position={[-5, 1.5, -2]} scale={[3, 6, 1]} rotation-y={Math.PI / 2} color="#8D2338" />
       </Environment>
 
-      {/* Dedicated 360° Studio Environment (Pedestal + Crimson Calibration Pillars) */}
+      {/* Dedicated 360° Studio Environment (Pedestal + Oxblood Calibration Pillars) */}
       {selectedIndex !== null && (
         <group position={orbitTarget}>
           <mesh position={[0, -1.65, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
             <circleGeometry args={[1.65, 64]} />
-            <meshStandardMaterial color="#111114" roughness={0.42} metalness={0.35} />
+            <meshStandardMaterial color="#11090d" roughness={0.44} metalness={0.35} />
           </mesh>
           <mesh position={[0, -1.64, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <ringGeometry args={[1.62, 1.65, 64]} />
-            <meshBasicMaterial color="#E63242" transparent opacity={0.65} />
+            <meshBasicMaterial color="#8D2338" transparent opacity={0.72} />
           </mesh>
-          {/* Left & Right Vertical Crimson Laser Calibration Pillars */}
+          {/* Left & Right Vertical Oxblood Calibration Pillars */}
           <mesh position={[-1.45, 0, -0.3]}>
             <boxGeometry args={[0.014, 3.3, 0.014]} />
-            <meshBasicMaterial color="#E63242" transparent opacity={0.7} />
+            <meshBasicMaterial color="#8D2338" transparent opacity={0.75} />
           </mesh>
           <mesh position={[1.45, 0, -0.3]}>
             <boxGeometry args={[0.014, 3.3, 0.014]} />
-            <meshBasicMaterial color="#E63242" transparent opacity={0.7} />
+            <meshBasicMaterial color="#8D2338" transparent opacity={0.75} />
           </mesh>
         </group>
       )}

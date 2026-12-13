@@ -92,12 +92,12 @@ export const VideoSection: React.FC = () => {
   };
 
   return (
-    <section id="campaign-film" className="border-y border-[#1c1c23] bg-[#080808] py-16 lg:py-24">
+    <section id="campaign-film" className="border-y border-[rgba(213,201,186,0.14)] bg-[#080808] py-16 lg:py-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.28em] text-[#E63242] uppercase">
-              04 // 16-SECOND DIRECTOR&apos;S CUT
+            <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338] uppercase">
+              05 // 16-SECOND DIRECTOR&apos;S CUT
             </p>
             <GlitchDisplayText
               text="CAMPAIGN BROADCAST"
@@ -113,8 +113,8 @@ export const VideoSection: React.FC = () => {
               type="button"
               onClick={() => playClip(1, 0)}
               className={`border px-3.5 py-2 cursor-pointer transition-colors ${activeClip === 1
-                ? 'border-[#E63242] bg-[#E63242] text-[#F3F1EC]'
-                : 'border-[#272731] bg-[#111114] text-[#C0C0C5] hover:border-[#C0C0C5]'
+                ? 'border-[#8D2338] bg-[#8D2338] text-[#F2F0ED]'
+                : 'border-[rgba(213,201,186,0.16)] bg-[#080808] text-[#D5C9BA] hover:border-[#D5C9BA]'
                 }`}
             >
               [01: SYSTEM_BOOT] 00:00–00:08
@@ -123,8 +123,8 @@ export const VideoSection: React.FC = () => {
               type="button"
               onClick={() => playClip(2, 0)}
               className={`border px-3.5 py-2 cursor-pointer transition-colors ${activeClip === 2
-                ? 'border-[#E63242] bg-[#E63242] text-[#F3F1EC]'
-                : 'border-[#272731] bg-[#111114] text-[#C0C0C5] hover:border-[#C0C0C5]'
+                ? 'border-[#8D2338] bg-[#8D2338] text-[#F2F0ED]'
+                : 'border-[rgba(213,201,186,0.16)] bg-[#080808] text-[#D5C9BA] hover:border-[#D5C9BA]'
                 }`}
             >
               [02: DROP_001] 00:08–00:16
@@ -135,7 +135,7 @@ export const VideoSection: React.FC = () => {
         {/* Dual-Clip Seamless 16:9 Cinema Stage */}
         <div
           ref={containerRef}
-          className="relative aspect-video w-full overflow-hidden border border-[#262630] bg-[#050507] shadow-2xl"
+          className="relative aspect-video w-full overflow-hidden border border-[rgba(213,201,186,0.18)] bg-[#080808]"
         >
           <video
             ref={video1Ref}
@@ -170,21 +170,21 @@ export const VideoSection: React.FC = () => {
           {/* Optional CRT Scanlines & Grain */}
           {crtOn && <div className="pointer-events-none absolute inset-0 z-20 bg-crt opacity-70" />}
 
-          {/* Big Center Play Trigger when paused at 0 */}
+          {/* Center Play Trigger when paused at 0 */}
           {!playing && elapsed === 0 && (
-            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/45 p-4 text-center">
+            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/50 p-4 text-center">
               <img
                 src="/assets/logo/nosmith-wordmark-chrome.svg"
                 alt="NOSMITH.EXE"
                 className="h-9 sm:h-12 w-auto"
               />
-              <p className="mt-2 font-mono text-[11px] tracking-[0.28em] text-[#D6C9A7]">
+              <p className="mt-2 font-mono text-[11px] tracking-[0.28em] text-[#D5C9BA]">
                 DUAL-CLIP 1080P DIRECTOR&apos;S CUT // 00:16
               </p>
               <button
                 type="button"
                 onClick={() => playClip(1, 0)}
-                className="mt-6 inline-flex items-center gap-3 bg-[#E63242] px-7 py-3.5 font-mono text-xs font-bold tracking-[0.22em] text-[#F3F1EC] hover:bg-[#c82332] transition-colors cursor-pointer"
+                className="mt-6 inline-flex items-center gap-3 bg-[#8D2338] border border-[#8D2338] px-7 py-3.5 font-mono text-xs font-bold tracking-[0.22em] text-[#F2F0ED] hover:bg-[#390D19] transition-colors cursor-pointer"
               >
                 <Play className="h-4 w-4 fill-current" />
                 PLAY 16S CAMPAIGN FILM
@@ -193,18 +193,18 @@ export const VideoSection: React.FC = () => {
           )}
 
           {/* Top Telemetry Overlay */}
-          <div className="pointer-events-none absolute top-4 left-4 right-4 z-20 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-[#F3F1EC]/90">
-            <span className="flex items-center gap-2 bg-black/70 px-2.5 py-1 border border-white/10">
-              <span className="h-2 w-2 rounded-full bg-[#E63242] animate-pulse" />
+          <div className="pointer-events-none absolute top-4 left-4 right-4 z-20 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-[#F2F0ED]">
+            <span className="flex items-center gap-2 bg-[#080808]/85 px-2.5 py-1 border border-[rgba(213,201,186,0.16)]">
+              <span className="h-2 w-2 rounded-full bg-[#8D2338]" />
               {activeClip === 1 ? 'CH_01 // SYSTEM_BOOT' : 'CH_02 // DROP_001'}
             </span>
-            <span className="bg-black/70 px-2.5 py-1 border border-white/10 text-[#D6C9A7]">
+            <span className="bg-[#080808]/85 px-2.5 py-1 border border-[rgba(213,201,186,0.16)] text-[#D5C9BA]">
               00:{String(Math.floor(elapsed)).padStart(2, '0')} / 00:16
             </span>
           </div>
 
           {/* Bottom Controls */}
-          <div className="absolute inset-x-0 bottom-0 z-30 flex flex-col gap-2 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-4 sm:px-6 pt-8 pb-4">
+          <div className="absolute inset-x-0 bottom-0 z-30 flex flex-col gap-2 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-transparent px-4 sm:px-6 pt-8 pb-4">
             <input
               type="range"
               min={0}
@@ -213,7 +213,7 @@ export const VideoSection: React.FC = () => {
               value={Math.min(TOTAL_DURATION, elapsed)}
               onChange={(e) => handleScrub(parseFloat(e.target.value))}
               aria-label="Campaign video timeline"
-              className="h-1 w-full cursor-pointer accent-[#E63242]"
+              className="h-1 w-full cursor-pointer accent-[#8D2338]"
             />
 
             <div className="flex items-center justify-between gap-3">
@@ -222,7 +222,7 @@ export const VideoSection: React.FC = () => {
                   type="button"
                   onClick={togglePlay}
                   aria-label={playing ? 'Pause campaign film' : 'Play campaign film'}
-                  className="inline-flex items-center gap-1.5 border border-white/20 bg-black/70 px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-[#F3F1EC] hover:border-[#E63242] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 border border-[rgba(213,201,186,0.2)] bg-[#080808]/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-[#F2F0ED] hover:border-[#8D2338] cursor-pointer"
                 >
                   {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                   <span className="hidden sm:inline">{playing ? 'PAUSE' : 'PLAY'}</span>
@@ -232,7 +232,7 @@ export const VideoSection: React.FC = () => {
                   type="button"
                   onClick={handleRestart}
                   aria-label="Restart 16s campaign film"
-                  className="border border-white/20 bg-black/70 p-1.5 text-[#C0C0C5] hover:border-[#E63242] cursor-pointer"
+                  className="border border-[rgba(213,201,186,0.2)] bg-[#080808]/85 p-1.5 text-[#B8B8B8] hover:border-[#8D2338] cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -241,9 +241,9 @@ export const VideoSection: React.FC = () => {
                   type="button"
                   onClick={() => setMuted((m) => !m)}
                   aria-label={muted ? 'Unmute video audio' : 'Mute video audio'}
-                  className="inline-flex items-center gap-1.5 border border-white/20 bg-black/70 px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-[#C0C0C5] hover:border-[#E63242] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 border border-[rgba(213,201,186,0.2)] bg-[#080808]/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-[#B8B8B8] hover:border-[#8D2338] cursor-pointer"
                 >
-                  {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5 text-[#E63242]" />}
+                  {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5 text-[#8D2338]" />}
                   <span className="hidden sm:inline">{muted ? 'MUTED' : 'AUDIO ON'}</span>
                 </button>
               </div>
@@ -253,8 +253,8 @@ export const VideoSection: React.FC = () => {
                   type="button"
                   onClick={() => setCrtOn((v) => !v)}
                   className={`inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] cursor-pointer ${crtOn
-                    ? 'border-[#E63242] bg-[#E63242]/15 text-[#F3F1EC]'
-                    : 'border-white/20 bg-black/70 text-[#77777D]'
+                    ? 'border-[#8D2338] bg-[#390D19]/75 text-[#F2F0ED]'
+                    : 'border-[rgba(213,201,186,0.2)] bg-[#080808]/85 text-[#B8B8B8]'
                     }`}
                 >
                   <Tv className="h-3.5 w-3.5" />
@@ -265,7 +265,7 @@ export const VideoSection: React.FC = () => {
                   type="button"
                   onClick={toggleFullscreen}
                   aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                  className="border border-white/20 bg-black/70 p-1.5 text-[#C0C0C5] hover:border-[#E63242] cursor-pointer"
+                  className="border border-[rgba(213,201,186,0.2)] bg-[#080808]/85 p-1.5 text-[#B8B8B8] hover:border-[#8D2338] cursor-pointer"
                 >
                   {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
                 </button>

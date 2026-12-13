@@ -11,16 +11,16 @@ export function generateInvoicePdf(order: Order): void {
   const margin = 44;
   let y = 48;
 
-  // Dark header block
-  doc.setFillColor(8, 8, 10);
+  // Dark obsidian header block
+  doc.setFillColor(8, 8, 8);
   doc.rect(0, 0, pageWidth, 118, 'F');
 
-  // Red accent bar
-  doc.setFillColor(230, 50, 66);
+  // Oxblood accent bar (#8D2338 = 141, 35, 56)
+  doc.setFillColor(141, 35, 56);
   doc.rect(0, 114, pageWidth, 4, 'F');
 
   // Brand title
-  doc.setTextColor(243, 241, 236);
+  doc.setTextColor(242, 240, 237);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(22);
   doc.text('NOSMITH.EXE', margin, 52);
@@ -52,11 +52,11 @@ export function generateInvoicePdf(order: Order): void {
 
   y = 148;
 
-  // Demo watermark banner
-  doc.setFillColor(250, 240, 241);
-  doc.setDrawColor(230, 50, 66);
+  // Demo watermark banner (Oxblood)
+  doc.setFillColor(248, 241, 243);
+  doc.setDrawColor(141, 35, 56);
   doc.rect(margin, y, pageWidth - margin * 2, 26, 'FD');
-  doc.setTextColor(180, 28, 42);
+  doc.setTextColor(141, 35, 56);
   doc.setFont('courier', 'bold');
   doc.setFontSize(8.5);
   doc.text(
@@ -153,7 +153,7 @@ export function generateInvoicePdf(order: Order): void {
   const drawTotalRow = (label: string, value: string, bold = false, red = false) => {
     doc.setFont('helvetica', bold ? 'bold' : 'normal');
     doc.setFontSize(bold ? 11 : 9.5);
-    doc.setTextColor(red ? 230 : 40, red ? 50 : 40, red ? 66 : 45);
+    doc.setTextColor(red ? 141 : 40, red ? 35 : 40, red ? 56 : 45);
     doc.text(label, summaryX, y);
     doc.text(value, pageWidth - margin - 8, y, { align: 'right' });
     y += bold ? 20 : 16;

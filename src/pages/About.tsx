@@ -66,7 +66,7 @@ const CREATOR_LINKS = [
 
 export const About: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#080808] pt-16 pb-20 text-[#F3F1EC]">
+    <div className="min-h-screen bg-[#080808] pt-16 pb-20 text-[#F2F0ED]">
       {/* Scroll-Scrubbed Nocturnal Creator Cinema */}
       <CreatorScrollSection mode="creator" />
 
@@ -80,7 +80,7 @@ export const About: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="lg:col-span-6 space-y-6"
           >
-            <p className="font-mono text-[10px] tracking-[0.28em] text-[#E63242]">
+            <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
               ABOUT THE CREATOR // NOSMITH SAI SANDESH
             </p>
             <GlitchDisplayText
@@ -89,18 +89,15 @@ export const About: React.FC = () => {
               delayIndex={0}
               className="font-syne text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95]"
             />
-            <p className="font-serif-editorial text-xl text-[#D6C9A7]">
-              Developer · Video Editor · Cybersecurity Aspirant — Hyderabad, India
+            <p className="font-serif-editorial text-xl text-[#D5C9BA]">
+              Founder &amp; Creative Director — Hyderabad · Tokyo
             </p>
-            <div className="space-y-4 font-sans-body text-base leading-relaxed text-[#C0C0C5]">
+            <div className="space-y-4 font-sans-body text-base leading-relaxed text-[#B8B8B8]">
               <p>
-                &ldquo;I&apos;m Nosmith, a developer and cybersecurity aspirant. I build web tools,
-                customize Linux environments, and study how systems are secured.&rdquo;
+                &ldquo;Founded by Nosmith Sai Sandesh, NOSMITH.EXE is an independent underground streetwear label rejecting sterile luxury templates in favor of raw silhouette volume, heavy-gauge textiles, and rebellious individuality.&rdquo;
               </p>
               <p>
-                NOSMITH.EXE bridges production web engineering, custom Arch/CachyOS + Hyprland
-                environments, security research, and VELØX motion design with oversized Y2K
-                streetwear silhouettes and Vital Instrument hardware.
+                NOSMITH.EXE bridges brutalist industrial pattern engineering, custom 520GSM brushed fleece, and kinetic editorial direction with oversized Y2K silhouettes built for the underground.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -108,21 +105,21 @@ export const About: React.FC = () => {
                 href="https://nosmith-exe.vercel.app/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-[#E63242] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.2em] text-[#F3F1EC] hover:bg-[#c82332] transition-colors"
+                className="inline-flex items-center gap-2 bg-[#8D2338] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.2em] text-[#F2F0ED] hover:bg-[#390D19] transition-colors"
               >
                 VISIT PORTFOLIO <ArrowUpRight className="h-4 w-4" />
               </a>
               <Link
                 to="/shop"
-                className="border border-[#2d2d37] bg-[#111114] px-6 py-3.5 font-mono text-xs tracking-[0.2em] text-[#F3F1EC] hover:border-[#E63242]"
+                className="border border-[#2d2d37] bg-[#0c0c10] px-6 py-3.5 font-mono text-xs tracking-[0.2em] text-[#F2F0ED] hover:border-[#8D2338]"
               >
                 EXPLORE DROP_001
               </Link>
               <Link
                 to="/booking"
-                className="inline-flex items-center gap-2 border border-[#2d2d37] bg-[#111114] px-6 py-3.5 font-mono text-xs tracking-[0.2em] text-[#D6C9A7] hover:border-[#E63242]"
+                className="inline-flex items-center gap-2 border border-[#2d2d37] bg-[#0c0c10] px-6 py-3.5 font-mono text-xs tracking-[0.2em] text-[#D5C9BA] hover:border-[#8D2338]"
               >
-                <Calendar className="h-4 w-4 text-[#E63242]" />
+                <Calendar className="h-4 w-4 text-[#8D2338]" />
                 BOOK SESSION
               </Link>
             </div>
@@ -140,11 +137,11 @@ export const About: React.FC = () => {
         {/* Extracted Systems, Security & Creative Engineering */}
         <section className="space-y-8 border-b border-[#1d1d24] pb-16">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.28em] text-[#E63242]">
-              WORKSTATION_v2.0 // EXTRACTED FROM NOSMITH-EXE.VERCEL.APP
+            <p className="font-mono text-[10px] tracking-[0.28em] text-[#8D2338]">
+              DROP_001 // ATELIER STANDARD
             </p>
             <GlitchDisplayText
-              text="SYSTEMS, SECURITY & MOTION"
+              text="HEAVYWEIGHT CONSTRUCTION"
               as="h2"
               delayIndex={1}
               className="mt-2 font-syne text-3xl sm:text-4xl uppercase"
@@ -152,40 +149,39 @@ export const About: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="border border-[#212129] bg-[#111114] p-6 space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#E63242]">
+            <div className="border border-[#212129] bg-[#0c0c10] p-6 space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#8D2338]">
                 <Cpu className="h-4 w-4" />
-                <span>CACHYOS // HYPRLAND</span>
+                <span>DROP_001 // ATELIER STANDARD</span>
               </div>
-              <h3 className="font-garment text-xl uppercase">OPERATING ENVIRONMENT</h3>
-              <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
-                Arch-based CachyOS with Hyprland Wayland compositor &amp; Caelestia Shell—Zen-kernel
-                BORE scheduler tuning, rule-gated workspace pinning, and low-luminance terminal
-                readability.
+              <h3 className="font-garment text-xl uppercase">HEAVYWEIGHT CONSTRUCTION</h3>
+              <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
+                520GSM custom-milled cotton fleece, 14oz sulfur-dyed raw denim, and reinforced
+                crimson cross-seam detailing—cut in exaggerated Y2K proportions with zero compromise.
               </p>
             </div>
 
-            <div className="border border-[#212129] bg-[#111114] p-6 space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#D6C9A7]">
+            <div className="border border-[#212129] bg-[#0c0c10] p-6 space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#D5C9BA]">
                 <Shield className="h-4 w-4" />
-                <span>SECURITY &amp; WEB TOOLS</span>
+                <span>HARDWARE &amp; REINFORCEMENT</span>
               </div>
-              <h3 className="font-garment text-xl uppercase">HARDENING &amp; GEOSCOUT</h3>
-              <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
-                Linux systems hardening (DAC/MAC, systemd process sandboxing, auditd pipelines) and
-                full-stack React + TypeScript web platforms including Loc-in / GeoScout.
+              <h3 className="font-garment text-xl uppercase">CUSTOM METALWORK</h3>
+              <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
+                Die-cast stainless D-rings, heavy two-way YKK zippers, detachable wallet chains,
+                and exposed crimson cross-stitching engineered to age gracefully with wear.
               </p>
             </div>
 
-            <div className="border border-[#212129] bg-[#111114] p-6 space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#C0C0C5]">
-                <Film className="h-4 w-4 text-[#E63242]" />
-                <span>VELØX COLLECTIVE</span>
+            <div className="border border-[#212129] bg-[#0c0c10] p-6 space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#B8B8B8]">
+                <Film className="h-4 w-4 text-[#8D2338]" />
+                <span>EDITORIAL ARCHIVE</span>
               </div>
-              <h3 className="font-garment text-xl uppercase">MOTION &amp; EDITORIAL</h3>
-              <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
-                Active editor within VELØX producing audio-reactive video edits, kinetic
-                typography, and publication design packages archived on YouTube (@Nosmithexe).
+              <h3 className="font-garment text-xl uppercase">MOTION &amp; DIRECTION</h3>
+              <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
+                Inspired by early-2000s Japanese fashion zines and nocturnal concrete architecture—pairing
+                kinetic visual direction with heavyweight physical silhouettes.
               </p>
             </div>
           </div>
@@ -200,18 +196,18 @@ export const About: React.FC = () => {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between border border-[#24242d] bg-[#111114] p-4 hover:border-[#E63242] transition-colors"
+                  className="group flex items-center justify-between border border-[#24242d] bg-[#0c0c10] p-4 hover:border-[#8D2338] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <Icon className="h-4 w-4 text-[#E63242] shrink-0" />
+                    <Icon className="h-4 w-4 text-[#8D2338] shrink-0" />
                     <div className="min-w-0">
-                      <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#F3F1EC] truncate group-hover:text-[#E63242]">
+                      <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#F2F0ED] truncate group-hover:text-[#8D2338]">
                         {item.label}
                       </p>
                       <p className="font-mono text-[9px] text-[#77777D] truncate">{item.sub}</p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#77777D] group-hover:text-[#E63242] shrink-0" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#77777D] group-hover:text-[#8D2338] shrink-0" />
                 </a>
               );
             })}
@@ -220,12 +216,12 @@ export const About: React.FC = () => {
 
         {/* Contact / Privacy / Terms */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div id="contact" className="border border-[#1f1f27] bg-[#111114] p-6 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#E63242]">
+          <div id="contact" className="border border-[#1f1f27] bg-[#0c0c10] p-6 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#8D2338]">
               <MapPin className="h-4 w-4" />
               <span>CONTACT // STUDIO</span>
             </div>
-            <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
+            <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
               Hyderabad &amp; Mumbai Studio Showcase. Portfolio &amp; inquiries via
               nosmith-exe.vercel.app · studio@nosmith.demo
             </p>
@@ -234,23 +230,23 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          <div id="privacy" className="border border-[#1f1f27] bg-[#111114] p-6 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#D6C9A7]">
+          <div id="privacy" className="border border-[#1f1f27] bg-[#0c0c10] p-6 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#D5C9BA]">
               <Shield className="h-4 w-4" />
               <span>PRIVACY (DEMO)</span>
             </div>
-            <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
+            <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
               This storefront is a fictional portfolio prototype. Cart items, mock orders, mock
               bookings, and inventory edits are persisted strictly inside your browser&apos;s
               LocalStorage and never leave your device.
             </p>
           </div>
 
-          <div id="terms" className="border border-[#1f1f27] bg-[#111114] p-6 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#C0C0C5]">
+          <div id="terms" className="border border-[#1f1f27] bg-[#0c0c10] p-6 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#B8B8B8]">
               <span>TERMS OF SIMULATION</span>
             </div>
-            <p className="font-sans-body text-xs leading-relaxed text-[#C0C0C5]">
+            <p className="font-sans-body text-xs leading-relaxed text-[#B8B8B8]">
               All INR prices, GST calculations, invoices, SKUs, and studio appointments are mock
               demonstration records. No real financial transaction or physical shipment is created.
             </p>

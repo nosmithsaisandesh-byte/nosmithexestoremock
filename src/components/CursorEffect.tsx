@@ -12,8 +12,8 @@ export const CursorEffect: React.FC = () => {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springX = useSpring(cursorX, { stiffness: 500, damping: 38, mass: 0.5 });
-  const springY = useSpring(cursorY, { stiffness: 500, damping: 38, mass: 0.5 });
+  const springX = useSpring(cursorX, { stiffness: 520, damping: 40, mass: 0.45 });
+  const springY = useSpring(cursorY, { stiffness: 520, damping: 40, mass: 0.45 });
 
   useEffect(() => {
     if (shouldReduceMotion || !enabled) return;
@@ -26,11 +26,7 @@ export const CursorEffect: React.FC = () => {
       if (!target) return;
 
       const labeled = target.closest('[data-cursor]') as HTMLElement | null;
-      if (labeled) {
-        setHoverLabel(labeled.getAttribute('data-cursor'));
-      } else {
-        setHoverLabel(null);
-      }
+      setHoverLabel(labeled ? labeled.getAttribute('data-cursor') : null);
 
       const clickable = target.closest('a, button, [role="button"], input, select, textarea');
       setIsPointer(Boolean(clickable));
@@ -58,22 +54,22 @@ export const CursorEffect: React.FC = () => {
       className="pointer-events-none fixed top-0 left-0 z-[90] -translate-x-1/2 -translate-y-1/2 hidden lg:block"
     >
       <div
-        className={`flex items-center justify-center transition-all duration-200 ${
+        className={`flex items-center justify-center transition-all duration-150 ${
           hoverLabel
-            ? 'h-12 px-3 rounded-none border border-[#E63242] bg-[#080808]/90 backdrop-blur-sm'
+            ? 'h-8 px-3 border border-[#8D2338] bg-[#080808]'
             : isPointer
-              ? 'h-9 w-9 rounded-full border border-[#E63242] bg-[#E63242]/10'
-              : 'h-6 w-6 rounded-full border border-[#C0C0C5]/40'
+              ? 'h-8 w-8 rounded-full border border-[#8D2338] bg-[#390D19]/35'
+              : 'h-5 w-5 rounded-full border border-[#B8B8B8]/45'
         }`}
       >
         {hoverLabel ? (
-          <span className="font-mono text-[9px] font-bold tracking-[0.22em] text-[#F3F1EC] uppercase whitespace-nowrap">
+          <span className="font-mono text-[9px] font-medium tracking-[0.22em] text-[#F2F0ED] uppercase whitespace-nowrap">
             {hoverLabel}
           </span>
         ) : (
           <span
             className={`h-1.5 w-1.5 rounded-full transition-colors ${
-              isPointer ? 'bg-[#E63242]' : 'bg-[#F3F1EC]'
+              isPointer ? 'bg-[#8D2338]' : 'bg-[#F2F0ED]'
             }`}
           />
         )}

@@ -10,7 +10,7 @@ export const COLLECTIONS: CollectionMeta[] = [
     description:
       'Built around early-2000s underground Japanese editorial styling, exaggerated boxy proportions, enzyme pigment washes, and brushed chrome hardware.',
     coverImage: '/assets/campaign/hero-trio.jpg',
-    accentColor: '#E63242',
+    accentColor: '#8D2338',
     productCount: 12,
   },
   {
@@ -22,7 +22,7 @@ export const COLLECTIONS: CollectionMeta[] = [
     description:
       '14oz stonewashed black selvedge and articulated ripstop cargos cut to pool over heavy footwear, finished with detachable wallet chains and crimson bartacks.',
     coverImage: '/assets/campaign/denim-editorial-front.jpg',
-    accentColor: '#C0C0C5',
+    accentColor: '#B8B8B8',
     productCount: 4,
   },
   {
@@ -34,7 +34,7 @@ export const COLLECTIONS: CollectionMeta[] = [
     description:
       '280gsm–520gsm washed cottons stamped with shattered metallic N/EX sigils, woven satin neck labels, and barcode telemetry.',
     coverImage: '/assets/campaign/model-tee-front.jpg',
-    accentColor: '#D6C9A7',
+    accentColor: '#D5C9BA',
     productCount: 6,
   },
 ];

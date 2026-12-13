@@ -13,11 +13,11 @@ export const OrderSuccess: React.FC = () => {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-[#080808] pt-32 pb-20 px-4 text-center text-[#F3F1EC]">
+      <div className="min-h-screen bg-[#080808] pt-32 pb-20 px-4 text-center text-[#F2F0ED]">
         <h1 className="font-display text-3xl uppercase">ORDER NOT FOUND</h1>
         <Link
           to="/shop"
-          className="mt-6 inline-block bg-[#E63242] px-6 py-3 font-mono text-xs tracking-[0.2em]"
+          className="mt-6 inline-block bg-[#8D2338] px-6 py-3 font-mono text-xs tracking-[0.2em]"
         >
           RETURN TO SHOP
         </Link>
@@ -26,23 +26,23 @@ export const OrderSuccess: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#080808] pt-28 pb-20 text-[#F3F1EC]">
+    <div className="min-h-screen bg-[#080808] pt-28 pb-20 text-[#F2F0ED]">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Confirmation Header */}
-        <div className="border border-[#D6C9A7]/40 bg-[#111114] p-6 sm:p-8">
+        <div className="border border-[#D5C9BA]/40 bg-[#0c0c10] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-4">
-              <CheckCircle2 className="h-9 w-9 text-[#E63242] shrink-0" />
+              <CheckCircle2 className="h-9 w-9 text-[#8D2338] shrink-0" />
               <div>
-                <p className="font-mono text-[10px] tracking-[0.26em] text-[#D6C9A7]">
+                <p className="font-mono text-[10px] tracking-[0.26em] text-[#D5C9BA]">
                   DEMO MODE // SIMULATED ORDER CONFIRMED
                 </p>
                 <h1 className="mt-1 font-display text-3xl sm:text-4xl uppercase">
                   DISPATCH LOGGED
                 </h1>
-                <p className="mt-1 font-mono text-xs text-[#C0C0C5]">
-                  ORDER ID: <span className="text-[#F3F1EC] font-bold">{order.id}</span> · INVOICE:{' '}
-                  <span className="text-[#E63242] font-bold">{order.invoiceNumber}</span>
+                <p className="mt-1 font-mono text-xs text-[#B8B8B8]">
+                  ORDER ID: <span className="text-[#F2F0ED] font-bold">{order.id}</span> · INVOICE:{' '}
+                  <span className="text-[#8D2338] font-bold">{order.invoiceNumber}</span>
                 </p>
               </div>
             </div>
@@ -51,7 +51,7 @@ export const OrderSuccess: React.FC = () => {
               <button
                 type="button"
                 onClick={() => generateInvoicePdf(order)}
-                className="inline-flex items-center gap-2 bg-[#E63242] px-5 py-3 font-mono text-xs font-bold tracking-[0.18em] text-[#F3F1EC] hover:bg-[#c82332] cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#8D2338] px-5 py-3 font-mono text-xs font-bold tracking-[0.18em] text-[#F2F0ED] hover:bg-[#390D19] cursor-pointer"
               >
                 <Download className="h-4 w-4" />
                 DOWNLOAD PDF INVOICE
@@ -59,7 +59,7 @@ export const OrderSuccess: React.FC = () => {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-2 border border-[#2d2d37] bg-[#080808] px-4 py-3 font-mono text-xs tracking-[0.18em] text-[#C0C0C5] hover:border-[#C0C0C5] cursor-pointer"
+                className="inline-flex items-center gap-2 border border-[#2d2d37] bg-[#080808] px-4 py-3 font-mono text-xs tracking-[0.18em] text-[#B8B8B8] hover:border-[#B8B8B8] cursor-pointer"
               >
                 <Printer className="h-4 w-4" />
                 PRINT
@@ -69,18 +69,18 @@ export const OrderSuccess: React.FC = () => {
         </div>
 
         {/* Printable Invoice Card */}
-        <div className="border border-[#22222a] bg-[#111114] p-6 sm:p-8 space-y-6">
+        <div className="border border-[#22222a] bg-[#0c0c10] p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row justify-between gap-4 border-b border-white/[0.08] pb-5">
             <div>
               <p className="font-display text-xl italic">
-                NOSMITH<span className="text-[#E63242]">.EXE</span>
+                NOSMITH<span className="text-[#8D2338]">.EXE</span>
               </p>
               <p className="font-mono text-[10px] text-[#77777D]">
                 DATE: {formatShortDate(order.createdAt)} · REF: {order.paymentRef}
               </p>
             </div>
             <div className="sm:text-right font-mono text-xs">
-              <p className="text-[#D6C9A7]">STATUS: {order.status.toUpperCase()}</p>
+              <p className="text-[#D5C9BA]">STATUS: {order.status.toUpperCase()}</p>
               <p className="text-[#77777D]">INVOICE: {order.invoiceStatus.toUpperCase()}</p>
             </div>
           </div>
@@ -88,17 +88,17 @@ export const OrderSuccess: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
             <div>
               <p className="font-mono text-[10px] text-[#77777D] mb-1">BILLED TO</p>
-              <p className="font-bold text-[#F3F1EC]">{order.customer.fullName}</p>
-              <p className="text-[#C0C0C5]">{order.customer.addressLine1}</p>
-              <p className="text-[#C0C0C5]">
+              <p className="font-bold text-[#F2F0ED]">{order.customer.fullName}</p>
+              <p className="text-[#B8B8B8]">{order.customer.addressLine1}</p>
+              <p className="text-[#B8B8B8]">
                 {order.customer.city}, {order.customer.state} {order.customer.postalCode}
               </p>
               <p className="text-[#77777D]">{order.customer.email}</p>
             </div>
             <div>
               <p className="font-mono text-[10px] text-[#77777D] mb-1">LOGISTICS & PAYMENT</p>
-              <p className="text-[#F3F1EC]">{order.deliveryMethod}</p>
-              <p className="text-[#C0C0C5]">Method: {order.paymentMethod} (MOCK)</p>
+              <p className="text-[#F2F0ED]">{order.deliveryMethod}</p>
+              <p className="text-[#B8B8B8]">Method: {order.paymentMethod} (MOCK)</p>
               <p className="text-[#77777D]">Simulated GST Rate: {order.gstRatePercent}%</p>
             </div>
           </div>
@@ -117,7 +117,7 @@ export const OrderSuccess: React.FC = () => {
               <tbody>
                 {order.items.map((item) => (
                   <tr key={item.id} className="border-b border-white/[0.04]">
-                    <td className="py-3 text-[#F3F1EC]">{item.name}</td>
+                    <td className="py-3 text-[#F2F0ED]">{item.name}</td>
                     <td className="py-3 text-[#77777D]">
                       {item.size} / {item.color.name}
                     </td>
@@ -131,25 +131,25 @@ export const OrderSuccess: React.FC = () => {
 
           {/* Totals */}
           <div className="ml-auto max-w-xs space-y-1.5 font-mono text-xs">
-            <div className="flex justify-between text-[#C0C0C5]">
+            <div className="flex justify-between text-[#B8B8B8]">
               <span>SUBTOTAL</span>
               <span>{formatINR(order.subtotalInr)}</span>
             </div>
             {order.discountInr > 0 && (
-              <div className="flex justify-between text-[#E63242]">
+              <div className="flex justify-between text-[#8D2338]">
                 <span>DISCOUNT</span>
                 <span>- {formatINR(order.discountInr)}</span>
               </div>
             )}
-            <div className="flex justify-between text-[#C0C0C5]">
+            <div className="flex justify-between text-[#B8B8B8]">
               <span>SHIPPING</span>
               <span>{order.shippingInr === 0 ? 'FREE' : formatINR(order.shippingInr)}</span>
             </div>
-            <div className="flex justify-between text-[#C0C0C5]">
+            <div className="flex justify-between text-[#B8B8B8]">
               <span>MOCK GST ({order.gstRatePercent}%)</span>
               <span>{formatINR(order.gstInr)}</span>
             </div>
-            <div className="flex justify-between border-t border-white/[0.12] pt-2 text-base font-bold text-[#F3F1EC]">
+            <div className="flex justify-between border-t border-white/[0.12] pt-2 text-base font-bold text-[#F2F0ED]">
               <span>GRAND TOTAL</span>
               <span>{formatINR(order.totalInr)}</span>
             </div>
@@ -159,14 +159,14 @@ export const OrderSuccess: React.FC = () => {
         <div className="flex flex-wrap justify-between gap-4">
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 border border-[#2b2b34] bg-[#111114] px-5 py-3 font-mono text-xs tracking-[0.2em] hover:border-[#E63242]"
+            className="inline-flex items-center gap-2 border border-[#2b2b34] bg-[#0c0c10] px-5 py-3 font-mono text-xs tracking-[0.2em] hover:border-[#8D2338]"
           >
             <ShoppingBag className="h-4 w-4" />
             CONTINUE SHOPPING
           </Link>
           <Link
             to="/admin"
-            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-[#D6C9A7] hover:text-[#E63242]"
+            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-[#D5C9BA] hover:text-[#8D2338]"
           >
             VIEW IN ADMIN DASHBOARD [DEMO] →
           </Link>

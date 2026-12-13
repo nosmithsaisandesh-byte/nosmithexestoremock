@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" fill="none">
   <defs>
     <linearGradient id="nexChrome" x1="0" y1="0" x2="120" y2="84" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="35%" stop-color="#C0C0C5"/>
-      <stop offset="70%" stop-color="#6A6B74"/>
-      <stop offset="100%" stop-color="#F3F1EC"/>
+      <stop offset="0%" stop-color="#F2F0ED"/>
+      <stop offset="40%" stop-color="#B8B8B8"/>
+      <stop offset="72%" stop-color="#76767C"/>
+      <stop offset="100%" stop-color="#F2F0ED"/>
     </linearGradient>
   </defs>
-  <polygon points="8,76 42,56 96,14 78,14 34,50 2,78" fill="#E63242"/>
+  <polygon points="8,76 42,56 96,14 78,14 34,50 2,78" fill="#8D2338"/>
   <polygon points="22,12 38,12 20,70 4,70" fill="url(#nexChrome)"/>
-  <polygon points="36,12 50,12 78,58 64,58" fill="#C0C0C5"/>
+  <polygon points="36,12 50,12 78,58 64,58" fill="#B8B8B8"/>
   <polygon points="78,12 114,4 98,18 82,70 66,70" fill="url(#nexChrome)"/>
-  <!-- Boro crimson suture notches -->
-  <path d="M52 38 L98 24 L90 32 L50 44 Z" fill="#E63242"/>
-  <path d="M14 26 L26 32 M13 32 L25 26" stroke="#E63242" stroke-width="2.5"/>
+  <!-- Oxblood boro suture notches -->
+  <path d="M52 38 L98 24 L90 32 L50 44 Z" fill="#8D2338"/>
+  <path d="M14 26 L26 32 M13 32 L25 26" stroke="#8D2338" stroke-width="2.5"/>
 </svg>

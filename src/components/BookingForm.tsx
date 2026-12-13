@@ -57,12 +57,12 @@ export const BookingForm: React.FC<BookingFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <h3 className="font-mono text-xs tracking-[0.22em] text-[#C0C0C5] uppercase">
+      <h3 className="font-mono text-xs tracking-[0.22em] text-[#B8B8B8] uppercase">
         4. CLIENT DETAILS & STYLING NOTES
       </h3>
 
       {error && (
-        <div className="border border-[#E63242] bg-[#E63242]/10 p-3 font-mono text-xs text-[#E63242]">
+        <div className="border border-[#8D2338] bg-[#8D2338]/10 p-3 font-mono text-xs text-[#8D2338]">
           {error}
         </div>
       )}
@@ -78,7 +78,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
             placeholder="E.g. Ananya Rao"
-            className="w-full border border-[#2a2a33] bg-[#080808] px-4 py-3 text-sm text-[#F3F1EC] focus:border-[#E63242] focus:outline-none"
+            className="w-full border border-[#2a2a33] bg-[#080808] px-4 py-3 text-sm text-[#F2F0ED] focus:border-[#8D2338] focus:outline-none"
           />
         </div>
 
@@ -92,7 +92,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             value={customerEmail}
             onChange={(e) => setCustomerEmail(e.target.value)}
             placeholder="you@domain.demo"
-            className="w-full border border-[#2a2a33] bg-[#080808] px-4 py-3 text-sm text-[#F3F1EC] focus:border-[#E63242] focus:outline-none"
+            className="w-full border border-[#2a2a33] bg-[#080808] px-4 py-3 text-sm text-[#F2F0ED] focus:border-[#8D2338] focus:outline-none"
           />
         </div>
 
@@ -106,7 +106,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             value={customerPhone}
             onChange={(e) => setCustomerPhone(e.target.value)}
             placeholder="+91 98XXX XXXXX"
-            className="w-full border border-[#2a2a33] bg-[#080808] px-4 py-3 text-sm text-[#F3F1EC] focus:border-[#E63242] focus:outline-none"
+            className="w-full border border-[#2a2a33] bg-[#080808] px-4 py-3 text-sm text-[#F2F0ED] focus:border-[#8D2338] focus:outline-none"
           />
         </div>
 
@@ -119,7 +119,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Preferred sizes, specific DROP_001 pieces to pull, editorial look references..."
-            className="w-full border border-[#2a2a33] bg-[#080808] px-4 py-3 text-sm text-[#F3F1EC] focus:border-[#E63242] focus:outline-none"
+            className="w-full border border-[#2a2a33] bg-[#080808] px-4 py-3 text-sm text-[#F2F0ED] focus:border-[#8D2338] focus:outline-none"
           />
         </div>
       </div>
@@ -130,7 +130,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
         className={`flex w-full items-center justify-center gap-2 py-4 font-mono text-xs font-bold tracking-[0.24em] transition-colors ${
           slotTaken
             ? 'bg-[#222229] text-[#77777D] cursor-not-allowed'
-            : 'bg-[#E63242] text-[#F3F1EC] hover:bg-[#c82332] cursor-pointer'
+            : 'bg-[#8D2338] text-[#F2F0ED] hover:bg-[#390D19] cursor-pointer'
         }`}
       >
         <CheckCircle2 className="h-4 w-4" />
