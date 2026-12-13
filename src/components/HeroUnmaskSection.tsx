@@ -494,7 +494,7 @@ export const HeroUnmaskSection: React.FC<{ onScrollToRing?: () => void }> = ({
                 }`}
             >
               <span className="text-chrome">NOSMITH</span>
-              <span className="text-[#8D2338]">.EXE</span>
+              <span className="text-[#E63242] animate-exe-broadcast">.EXE</span>
             </motion.h1>
 
             {/* Beat 3 + Continuous 5.5s Oxblood & Bone Light Sweep across glyphs */}

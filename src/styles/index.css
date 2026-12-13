@@ -39,16 +39,29 @@
   0%,
   100% {
     font-variation-settings: 'wdth' 125, 'wght' 900;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.02em;
+    transform: skewX(0deg) scaleX(1);
   }
-  50% {
-    font-variation-settings: 'wdth' 106, 'wght' 900;
-    letter-spacing: 0.035em;
+  28% {
+    font-variation-settings: 'wdth' 106, 'wght' 800;
+    letter-spacing: 0.025em;
+    transform: skewX(-6deg) scaleX(0.94);
+  }
+  55% {
+    font-variation-settings: 'wdth' 125, 'wght' 900;
+    letter-spacing: 0.015em;
+    transform: skewX(2deg) scaleX(1.03);
+  }
+  80% {
+    font-variation-settings: 'wdth' 112, 'wght' 900;
+    letter-spacing: -0.01em;
+    transform: skewX(-2deg) scaleX(0.98);
   }
 }
 
 .animate-hero-wdth-morph {
-  animation: hero-wdth-morph 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: hero-wdth-morph 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: center center;
 }
 
 .font-syne {
@@ -80,19 +93,47 @@
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Brushed-silver metallic lettering */
+/* Brushed-silver metallic lettering with continuous specular sweep */
+@keyframes chrome-specular-sweep {
+  0% {
+    background-position: -120% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
 .text-chrome {
   background: linear-gradient(
     112deg,
-    #B8B8B8 0%,
-    #F2F0ED 28%,
-    #FFFFFF 48%,
-    #9C9CA2 68%,
+    #8c8c94 0%,
+    #F2F0ED 22%,
+    #FFFFFF 34%,
+    #B8B8C0 48%,
+    #FFFFFF 60%,
+    #8c8c94 78%,
     #F2F0ED 100%
   );
+  background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: chrome-specular-sweep 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes exe-crimson-pulse {
+  0%, 100% {
+    color: #E63242;
+    text-shadow: 0 0 10px rgba(230, 50, 66, 0.25);
+  }
+  50% {
+    color: #ff4d5d;
+    text-shadow: 0 0 24px rgba(230, 50, 66, 0.65);
+  }
+}
+
+.animate-exe-broadcast {
+  animation: exe-crimson-pulse 2.4s ease-in-out infinite;
 }
 
 /* Subtle horizontal oxblood scan beam for Hero Beat 3 & accent underlines */
